@@ -1,0 +1,389 @@
+
+.page {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f2f2f2;
+  min-height: 100vh;
+}
+
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 60px;
+  border-bottom: 1px solid #ccc;
+  background: #fff;
+}
+
+.top-nav .logo {
+  font-style: italic;
+  font-size: 28px;
+}
+
+.top-nav nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+}
+
+/* Form Wrapper */
+.form-wrapper {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 50px;
+  border: 2px solid #333;
+  background: #fff;
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.step {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #ccc;
+  margin: 0 10px;
+}
+
+.step.active {
+  background-color: #000;
+}
+
+/* Headings */
+.form-wrapper h2 {
+  margin-bottom: 30px;
+  font-size: 26px;
+}
+
+/* Labels */
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 25px;
+  margin-bottom: 8px;
+}
+
+.hint {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+ 
+  padding: 12px;
+  border: 2px solid #333;
+  font-size: 14px;
+}
+
+textarea {
+  height: 140px;
+  resize: none;
+}
+
+/* Button */
+.continue-btn {
+  margin-top: 30px;
+  padding: 12px 40px;
+  background-color: #d9d9d9;
+  border: 2px solid #333;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.continue-btn:hover {
+  background-color: #c5c5c5;
+}
+
+
+
+
+
+
+.st1-wrap {
+  font-family: system-ui, sans-serif;
+  max-width: 680px;
+  margin: 0 auto;
+  background: #f5f3ef;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Stepper */
+.st1-stepper {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  background: #fff;
+  border-radius: 12px 12px 0 0;
+  border: 1px solid #e5e2dc;
+  border-bottom: 1px solid #eee;
+  gap: 0;
+}
+
+.st1-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.st1-step:last-child {
+  flex: 0;
+}
+
+.st1-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.st1-circle.active { background: #1a1a1a; color: #fff; }
+.st1-circle.idle   { background: #fff; color: #999; border: 1.5px solid #ccc; }
+
+.st1-step-label .name      { font-size: 13px; font-weight: 500; color: #1a1a1a; }
+.st1-step-label .name.idle { color: #aaa; font-weight: 400; }
+
+.st1-connector {
+  flex: 1;
+  height: 1px;
+  background: #ddd;
+  margin: 0 12px;
+}
+
+/* Body card */
+.st1-body {
+  background: #fff;
+  border: 1px solid #e5e2dc;
+  border-top: none;
+  padding: 28px 28px 24px;
+  flex: 1;
+}
+
+.st1-heading {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 4px;
+}
+
+.st1-sub {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 24px;
+}
+
+/* Fields */
+.st1-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.st1-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.st1-hint {
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 8px;
+}
+
+.st1-field select,
+.st1-field input[type="text"],
+.st1-field textarea {
+  padding: 12px 14px;
+  border: 1.5px solid #e0ddd8;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #1a1a1a;
+  background: #fff;
+  outline: none;
+  font-family: inherit;
+  appearance: auto;
+}
+
+.st1-field select:focus,
+.st1-field input[type="text"]:focus,
+.st1-field textarea:focus {
+  border-color: #aaa;
+}
+
+.st1-field textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.5;
+}
+
+.st1-counter {
+  font-size: 12px;
+  color: #999;
+  margin-top: 5px;
+  align-self: flex-start;
+}
+
+/* Severity buttons */
+.st1-severity {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.st1-sev-btn {
+  padding: 14px 10px;
+  border: 1.5px solid #e0ddd8;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.st1-sev-btn:hover {
+  background: #f5f3ef;
+}
+
+.st1-sev-btn.active {
+  border-color: #1a1a1a;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+/* Footer */
+.st1-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 18px 28px;
+  background: #fff;
+  border: 1px solid #e5e2dc;
+  border-top: 1px solid #eee;
+  border-radius: 0 0 12px 12px;
+}
+
+.st1-continue {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.st1-continue:hover {
+  background: #333;
+}
+
+/* =========================================
+   Mobile Responsiveness (Under 600px)
+   ========================================= */
+@media (max-width: 600px) {
+  /* 1. Navigation Adjustments */
+  .top-nav {
+    padding: 15px 20px;
+  }
+  .top-nav .logo {
+    font-size: 22px;
+  }
+  .top-nav nav a {
+    margin-left: 15px;
+    font-size: 13px;
+  }
+
+  /* 2. Container & Body Adjustments */
+  .form-wrapper, 
+  .st1-wrap {
+    margin: 0;
+    max-width: 100%;
+    border: none; /* Removing borders on mobile saves screen real estate */
+  }
+
+  .st1-body {
+    padding: 20px 16px;
+  }
+
+  /* 3. The Stepper (Critical Fix) */
+  .st1-stepper {
+    padding: 16px;
+    justify-content: space-between;
+  }
+
+  /* Hide labels on mobile to prevent horizontal overflow, 
+     just show the circles for a clean look */
+  .st1-step-label {
+    display: none;
+  }
+
+  .st1-connector {
+    margin: 0 8px;
+  }
+
+  /* 4. Form Inputs */
+  .st1-heading {
+    font-size: 20px;
+  }
+
+  /* Ensure inputs have a 16px font-size to prevent 
+     iOS from auto-zooming on focus */
+  .st1-field select,
+  .st1-field input[type="text"],
+  .st1-field textarea {
+    font-size: 16px; 
+    padding: 14px;
+  }
+
+  /* 5. Severity Buttons */
+  /* If buttons feel too cramped, we stack them */
+  .st1-severity {
+    grid-template-columns: 1fr; 
+    gap: 8px;
+  }
+
+  .st1-sev-btn {
+    padding: 12px;
+  }
+
+  /* 6. Footer & Continue Button */
+  .st1-footer {
+    padding: 16px;
+    border-radius: 0;
+    position: sticky; /* Keep the button visible at the bottom */
+    bottom: 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  }
+
+  .st1-continue, 
+  .continue-btn {
+    width: 100%; /* Full-width button is easier to tap with thumbs */
+    padding: 16px;
+    font-size: 16px;
+  }
+}

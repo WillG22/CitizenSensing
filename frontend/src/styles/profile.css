@@ -1,0 +1,595 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.pf {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f9f8f6;
+  min-height: 100vh;
+  color: #1a1a1a;
+}
+
+/* ── Layout ── */
+.pf-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  padding: 28px 28px 60px;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* ── Sidebar nav ── */
+.pf-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.1s;
+  border: 1.5px solid transparent;
+}
+.pf-nav-item:hover { background: #f0ede8; }
+.pf-nav-item.active {
+  background: #fff;
+  border-color: #e8e5e0;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+.pf-nav-item.danger { color: #a32d2d; }
+.pf-nav-item.danger:hover { background: #fcebeb; }
+
+.pf-nav-divider {
+  height: 1px;
+  background: #e8e5e0;
+  margin: 8px 0;
+}
+
+.pf-nav-icon { font-size: 16px; flex-shrink: 0; width: 20px; text-align: center; }
+
+/* ── Right panel — shared card ── */
+.pf-panel {
+  background: #fff;
+  border: 1px solid #e8e5e0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.pf-panel-header {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid #f0ede8;
+}
+.pf-panel-title { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 2px; }
+.pf-panel-sub   { font-size: 13px; color: #888; }
+
+.pf-section {
+  padding: 20px 22px;
+  border-bottom: 1px solid #f0ede8;
+}
+.pf-section:last-child { border-bottom: none; }
+
+/* ── Shared form elements ── */
+.pf-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.pf-field:last-of-type { margin-bottom: 0; }
+
+.pf-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+}
+.pf-label-hint {
+  font-size: 12px;
+  font-weight: 400;
+  color: #aaa;
+  margin-left: 4px;
+}
+
+.pf-label-body {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.pf-input,
+.pf-select {
+  padding: 11px 13px;
+  border: 1.5px solid #e0ddd8;
+  border-radius: 9px;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #fff;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.12s;
+}
+.pf-input:focus,
+.pf-select:focus { border-color: #aaa; }
+.pf-input::placeholder { color: #bbb; }
+.pf-select { cursor: pointer; appearance: auto; }
+
+.pf-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pf-save-btn {
+  padding: 11px 22px;
+  border: 1.5px solid #e0ddd8;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #1a1a1a;
+  transition: all 0.12s;
+  margin-top: 18px;
+}
+.pf-save-btn:hover { background: #f5f3ef; }
+
+.pf-save-success {
+  font-size: 12px;
+  color: #2e6b0a;
+  margin-top: 10px;
+}
+.pf-save-error {
+  font-size: 12px;
+  color: #a32d2d;
+  margin-top: 10px;
+}
+
+/* ── My Profile panel ── */
+.pf-profile-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px 22px 18px;
+  border-bottom: 1px solid #f0ede8;
+}
+
+.pf-avatar-wrap { position: relative; flex-shrink: 0; }
+
+.pf-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.pf-avatar-edit {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: #fff;
+  border: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pf-profile-info { flex: 1; }
+.pf-profile-name  { font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 2px; }
+.pf-profile-email { font-size: 13px; color: #888; margin-bottom: 10px; }
+
+.pf-profile-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.pf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.pf-badge.member   { background: #f0ede8; color: #555; }
+.pf-badge.verified { background: #eaf3de; color: #2e6b0a; }
+.pf-badge.trusted  { background: #e6f1fb; color: #185fa5; }
+
+/* Stats row */
+.pf-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  border-bottom: 1px solid #f0ede8;
+}
+.pf-stat-cell {
+  text-align: center;
+  padding: 16px 8px;
+  border-right: 1px solid #f0ede8;
+}
+.pf-stat-cell:last-child { border-right: none; }
+.pf-stat-num   { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+.pf-stat-num.green { color: #2e6b0a; }
+.pf-stat-num.blue  { color: #185fa5; }
+.pf-stat-num.amber { color: #854f0b; }
+.pf-stat-label { font-size: 11px; color: #888; line-height: 1.4; }
+
+/* Trusted reporter progress */
+.pf-progress-section { padding: 16px 22px; border-bottom: 1px solid #f0ede8; }
+.pf-progress-label   { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #aaa; margin-bottom: 10px; }
+.pf-progress-row     { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.pf-progress-next    { font-size: 13px; font-weight: 500; color: #1a1a1a; }
+.pf-progress-count   { font-size: 13px; color: #888; }
+.pf-progress-track   { height: 7px; background: #f0ede8; border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+.pf-progress-fill    { height: 100%; background: #1a1a1a; border-radius: 999px; transition: width 0.4s ease; }
+.pf-progress-hint    { font-size: 12px; color: #888; }
+
+/* Recent contributions */
+.pf-contrib-section { padding: 16px 22px; }
+.pf-contrib-label   { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #aaa; margin-bottom: 10px; }
+.pf-contrib-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f5f3ef;
+  font-size: 13px;
+  gap: 10px;
+}
+.pf-contrib-item:last-child { border-bottom: none; }
+.pf-contrib-left  { display: flex; align-items: center; gap: 8px; flex: 1; overflow: hidden; }
+.pf-contrib-dot   { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.pf-contrib-title { color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-contrib-pill  {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pf-contrib-pill.under-review { background: #faeeda; color: #854f0b; }
+.pf-contrib-pill.in-progress  { background: #e6f1fb; color: #185fa5; }
+.pf-contrib-pill.resolved     { background: #eaf3de; color: #2e6b0a; }
+.pf-contrib-pill.pending      { background: #f0ede8; color: #888; }
+.pf-contrib-date  { font-size: 12px; color: #aaa; flex-shrink: 0; }
+
+/* ── Home area panel ── */
+.pf-location-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.pf-location-row .pf-input { flex: 1; }
+
+.pf-locate-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 14px;
+  border: 1.5px solid #e0ddd8;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #555;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pf-locate-btn:hover { background: #f5f3ef; }
+
+.pf-map-preview {
+  background: #f0ede8;
+  border: 1px solid #e0ddd8;
+  border-radius: 9px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 18px;
+}
+
+/* ── Security panel ── */
+.pf-pw-error { font-size: 12px; color: #a32d2d; margin-top: 6px; }
+.pf-pw-strength {
+  height: 4px;
+  border-radius: 999px;
+  margin-top: 6px;
+  transition: width 0.2s, background 0.2s;
+}
+
+.pf-session-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #f5f3ef;
+  gap: 12px;
+}
+.pf-session-item:last-child { border-bottom: none; }
+.pf-session-name { font-size: 13px; font-weight: 500; color: #1a1a1a; margin-bottom: 2px; }
+.pf-session-meta { font-size: 12px; color: #888; }
+.pf-session-current { font-size: 12px; font-weight: 500; color: #2e6b0a; flex-shrink: 0; }
+.pf-revoke-btn {
+  padding: 6px 14px;
+  border: 1.5px solid #e0ddd8;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #555;
+  flex-shrink: 0;
+}
+.pf-revoke-btn:hover { background: #f5f3ef; }
+
+/* ── Badges panel ── */
+.pf-level-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.pf-level-icon { font-size: 28px; flex-shrink: 0; }
+.pf-level-name { font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; }
+.pf-level-sub  { font-size: 13px; color: #888; }
+
+.pf-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pf-badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.pf-badge-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  border: 2px solid transparent;
+  transition: transform 0.12s;
+}
+.pf-badge-circle:hover { transform: scale(1.06); }
+.pf-badge-circle.earned   { opacity: 1; }
+.pf-badge-circle.unearned { opacity: 0.3; filter: grayscale(1); }
+
+.pf-badge-name {
+  font-size: 11px;
+  color: #555;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.pf-badge-name.unearned { color: #bbb; }
+
+.pf-badges-info {
+  background: #f5f3ef;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* ── Danger zone ── */
+.pf-danger-section { padding: 20px 22px; }
+.pf-danger-title   { font-size: 14px; font-weight: 700; color: #a32d2d; margin-bottom: 4px; }
+.pf-danger-sub     { font-size: 13px; color: #888; margin-bottom: 14px; line-height: 1.5; }
+.pf-danger-btn {
+  padding: 10px 20px;
+  border: 1.5px solid #f7c1c1;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #a32d2d;
+}
+.pf-danger-btn:hover { background: #fcebeb; }
+
+/* ── Notification toggles ── */
+.pf-notif-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 13px 0;
+  border-bottom: 1px solid #f5f3ef;
+  gap: 16px;
+}
+.pf-notif-row:last-child { border-bottom: none; }
+.pf-notif-label { font-size: 13px; font-weight: 500; color: #1a1a1a; margin-bottom: 2px; }
+.pf-notif-sub   { font-size: 12px; color: #888; }
+
+.pf-toggle {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.pf-toggle input { opacity: 0; width: 0; height: 0; }
+.pf-toggle-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #e0ddd8;
+  transition: background 0.2s;
+}
+.pf-toggle input:checked + .pf-toggle-track { background: #1a1a1a; }
+.pf-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+  pointer-events: none;
+}
+.pf-toggle input:checked ~ .pf-toggle-thumb { transform: translateX(18px); }
+
+/* ── Activity panel ── */
+.pf-activity-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f3ef;
+  gap: 10px;
+}
+.pf-activity-item:last-child { border-bottom: none; }
+.pf-activity-left  { display: flex; gap: 10px; align-items: flex-start; flex: 1; }
+.pf-activity-dot   { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+.pf-activity-dot.green  { background: #639922; }
+.pf-activity-dot.blue   { background: #378add; }
+.pf-activity-dot.amber  { background: #ba7517; }
+.pf-activity-text  { font-size: 13px; color: #333; line-height: 1.5; }
+.pf-activity-time  { font-size: 12px; color: #bbb; flex-shrink: 0; }
+
+@keyframes pfpulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.pf-skeleton { background: #f0ede8; border-radius: 4px; animation: pfpulse 1.4s ease-in-out infinite; }
+
+/* =========================================
+   Mobile Responsiveness (Under 768px)
+   ========================================= */
+@media (max-width: 768px) {
+  
+  /* 1. Body Layout: 2-column -> 1-column */
+  .pf-body {
+    grid-template-columns: 1fr;
+    padding: 16px 16px 40px;
+    gap: 16px;
+  }
+
+  /* 2. Navigation: Convert to a horizontal scrolling bar */
+  .pf-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 4px 0 12px;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+  }
+  .pf-nav::-webkit-scrollbar { display: none; } /* Hide scrollbar Chrome/Safari */
+
+  .pf-nav-item {
+    white-space: nowrap; /* Keep buttons on one line */
+    padding: 10px 16px;
+    background: #fff;
+    border: 1.5px solid #e8e5e0;
+  }
+  
+  .pf-nav-divider {
+    display: none; /* Hide vertical dividers in horizontal nav */
+  }
+
+  /* 3. Profile Header: Center for smaller screens */
+  .pf-profile-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 16px;
+  }
+
+  .pf-profile-badges {
+    justify-content: center;
+  }
+
+  /* 4. Stats Grid: 4 columns -> 2x2 grid */
+  .pf-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .pf-stat-cell:nth-child(2) { border-right: none; }
+  .pf-stat-cell:nth-child(n+3) { border-top: 1px solid #f0ede8; }
+
+  /* 5. Forms: Stack side-by-side fields */
+  .pf-two-col {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .pf-input, 
+  .pf-select {
+    font-size: 16px; /* Stop iOS auto-zoom */
+    padding: 13px;
+  }
+
+  /* 6. Location & Map */
+  .pf-location-row {
+    flex-direction: column;
+  }
+  
+  .pf-locate-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 7. Badges Grid: 5 columns -> 3 columns */
+  .pf-badges-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 10px;
+  }
+
+  /* 8. Sessions & Notifications */
+  .pf-session-item,
+  .pf-notif-row {
+    padding: 16px 0;
+  }
+
+  /* 9. Save Button */
+  .pf-save-btn {
+    width: 100%;
+    padding: 14px;
+  }
+
+  /* 10. Activity & Contributions: Ensure text doesn't overlap */
+  .pf-contrib-item,
+  .pf-activity-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  
+  .pf-contrib-date,
+  .pf-activity-time {
+    align-self: flex-end;
+    font-size: 11px;
+  }
+}
+
+/* Extra Small (Under 480px) */
+@media (max-width: 480px) {
+  .pf-stat-num {
+    font-size: 18px;
+  }
+  
+  .pf-stat-label {
+    font-size: 10px;
+  }
+}

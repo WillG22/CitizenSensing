@@ -1,0 +1,472 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.ct {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f9f8f6;
+  min-height: 100vh;
+  color: #1a1a1a;
+}
+
+/* ── Hero ── */
+.ct-hero {
+  background: #2a2a2a;
+  padding: 56px 24px 40px;
+  text-align: center;
+}
+
+.ct-hero h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.ct-hero p {
+  font-size: 15px;
+  color: #aaa;
+  max-width: 480px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+}
+
+.ct-topic-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ct-topic-btn {
+  padding: 9px 18px;
+  border: 1.5px solid #444;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ddd;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.ct-topic-btn:hover,
+.ct-topic-btn.active {
+  background: #fff;
+  border-color: #fff;
+  color: #1a1a1a;
+}
+
+/* ── Trust badges ── */
+.ct-trust {
+  background: #1a1a1a;
+  padding: 28px 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ct-trust-card {
+  background: #242424;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 22px 18px;
+  text-align: center;
+}
+
+.ct-trust-icon { font-size: 26px; margin-bottom: 10px; }
+
+.ct-trust-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #eee;
+  margin-bottom: 6px;
+}
+
+.ct-trust-body {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.6;
+}
+
+/* ── Main two-col ── */
+.ct-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ── Form card ── */
+.ct-form-card {
+  background: #f0ede8;
+  border: 1px solid #e0ddd8;
+  border-radius: 14px;
+  padding: 26px 24px;
+}
+
+.ct-form-heading { font-size: 18px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; }
+.ct-form-sub     { font-size: 13px; color: #888; margin-bottom: 22px; }
+
+.ct-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ct-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.ct-field:last-of-type { margin-bottom: 0; }
+
+.ct-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+}
+
+.ct-input,
+.ct-select,
+.ct-textarea {
+  padding: 11px 13px;
+  border: 1.5px solid #dddad5;
+  border-radius: 9px;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #faf9f7;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.12s;
+}
+.ct-input:focus,
+.ct-select:focus,
+.ct-textarea:focus { border-color: #aaa; background: #fff; }
+.ct-input::placeholder,
+.ct-textarea::placeholder { color: #bbb; }
+
+.ct-textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+.ct-select { cursor: pointer; appearance: auto; }
+
+/* Checkbox row */
+.ct-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0 20px;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.5;
+}
+.ct-checkbox-row input[type="checkbox"] {
+  margin-top: 2px;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+.ct-checkbox-row a {
+  color: #378add;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Submit button */
+.ct-submit-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.ct-submit-btn:hover    { background: #333; }
+.ct-submit-btn:disabled { background: #ccc; cursor: default; }
+
+/* Success state */
+.ct-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  text-align: center;
+}
+.ct-success-icon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: #eaf3de;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.ct-success h3 { font-size: 18px; font-weight: 700; color: #1a1a1a; }
+.ct-success p  { font-size: 13px; color: #888; line-height: 1.6; max-width: 280px; }
+.ct-success-reset {
+  font-size: 13px; color: #378add; cursor: pointer; text-decoration: underline; margin-top: 4px;
+}
+
+/* Error message */
+.ct-error {
+  font-size: 12px;
+  color: #a32d2d;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* ── Right column ── */
+.ct-right { display: flex; flex-direction: column; gap: 14px; }
+
+/* Contact options card */
+.ct-contact-card {
+  background: #f0ede8;
+  border: 1px solid #e0ddd8;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.ct-contact-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 14px;
+}
+
+.ct-contact-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px;
+  background: #faf9f7;
+  border: 1px solid #e8e5e0;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.ct-contact-option:last-child { margin-bottom: 0; }
+
+.ct-contact-option-icon {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  background: #e8e5e0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.ct-contact-option-name { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px; }
+.ct-contact-option-desc { font-size: 12px; color: #666; line-height: 1.5; margin-bottom: 4px; }
+.ct-contact-option-tag  {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #2e6b0a;
+  background: #eaf3de;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-top: 2px;
+}
+.ct-contact-option-tag.urgent { color: #a32d2d; background: #fcebeb; }
+
+/* Response times card */
+.ct-response-card {
+  background: #f0ede8;
+  border: 1px solid #e0ddd8;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.ct-response-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 14px;
+}
+
+.ct-response-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid #e8e5e0;
+  font-size: 13px;
+}
+.ct-response-row:last-child { border-bottom: none; }
+.ct-response-label { color: #555; }
+.ct-response-time  { color: #1a1a1a; font-weight: 500; }
+
+/* ── FAQ section ── */
+.ct-faq {
+  padding: 8px 24px 40px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.ct-faq-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 14px;
+}
+
+.ct-faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ct-faq-item {
+  background: #f0ede8;
+  border: 1px solid #e0ddd8;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.ct-faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1a1a1a;
+  gap: 8px;
+}
+
+.ct-faq-chevron {
+  font-size: 12px;
+  color: #888;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.ct-faq-chevron.open { transform: rotate(180deg); }
+
+.ct-faq-answer {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.6;
+  padding: 0 16px 14px;
+  border-top: 1px solid #e8e5e0;
+}
+
+/* ── Footer ── */
+.ct-footer {
+  background: #1a1a1a;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #666;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ct-footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.ct-footer-link {
+  color: #888;
+  cursor: pointer;
+  transition: color 0.12s;
+}
+.ct-footer-link:hover { color: #ddd; }
+
+/* =========================================
+   Mobile Responsiveness (Under 768px)
+   ========================================= */
+@media (max-width: 768px) {
+  
+  /* 1. Hero Section */
+  .ct-hero h1 {
+    font-size: 26px;
+  }
+  .ct-hero p {
+    font-size: 14px;
+  }
+  .ct-topic-btns {
+    gap: 8px;
+  }
+  .ct-topic-btn {
+    flex: 1 1 40%; /* Allows buttons to grow and fill rows in pairs */
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  /* 2. Trust Badges: 3 columns -> 1 column */
+  .ct-trust {
+    grid-template-columns: 1fr;
+    padding: 20px 16px;
+  }
+  .ct-trust-card {
+    padding: 16px;
+  }
+
+  /* 3. Main Layout: Stack Form on top of Sidebar */
+  .ct-main {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  /* 4. Form Adjustments */
+  .ct-name-row {
+    grid-template-columns: 1fr; /* First and Last name stack vertically */
+  }
+
+  .ct-input,
+  .ct-select,
+  .ct-textarea {
+    font-size: 16px; /* Prevents iOS auto-zoom */
+    padding: 14px;
+  }
+
+  .ct-submit-btn {
+    padding: 16px;
+  }
+
+  /* 5. Contact Options & Sidebar */
+  .ct-right {
+    margin-top: 10px;
+  }
+  
+  /* Ensure contact options take full width */
+  .ct-contact-option {
+    padding: 16px;
+  }
+
+  /* 6. FAQ Grid: 2 columns -> 1 column */
+  .ct-faq {
+    padding: 20px 16px;
+  }
+  .ct-faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 7. Footer */
+  .ct-footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .ct-footer-links {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* Extra Small Devices */
+@media (max-width: 480px) {
+  .ct-topic-btn {
+    flex: 1 1 100%; /* Full width buttons on tiny screens */
+  }
+}

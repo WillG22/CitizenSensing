@@ -1,0 +1,189 @@
+:root {
+  /**
+   * Defines the base color palette for the application.
+   * body {
+   *   color: var(--base-foreground-color);
+   *   background-color: var(--base-background-color);
+   * }
+   */
+  --base-accent-color: #a0a088;
+  --base-primary-color: #ebc4b5;
+  --base-secondary-color: #f0e6d2;
+
+  --base-foreground-color: #232323;
+  --base-background-color: #f7f3e8;
+
+  --base-custom-color-1: #747c70;
+
+  --header-foreground-color: var(--base-background-color);
+  --header-background-color: var(--base-accent-color);
+
+  --footer-foreground-color: var(--base-foreground-color);
+  --footer-background-color: var(--accent-color);
+
+  --main-foreground-color: var(--base-foreground-color);
+  --main-background-color-: var(--base-background-color);
+}
+
+:root {
+  
+  --base-max-width: 90rem;
+  --base-outer-max-width: 115rem;
+  --base-side-padding: var(--space-9);
+  --base-side-padding-mobile: var(--space-4);
+
+  --header-max-width: var(--base-outer-max-width);
+  --footer-max-width: var(--base-outer-max-width);
+  --page-max-width: var(--base-max-width);
+}
+
+/**
+ * Defines a 4pt-based spacing scale using rem units, based on a root font size of 16px (1rem = 16px).
+ * These variables provide consistent spacing throughout the application UI.
+ *
+ * // Apply medium padding and large bottom margin:
+ * .card {
+ *   padding: var(--space-4);     // 16px
+ *   margin-bottom: var(--space-7); // 32px
+ * }
+ *
+ * Scale progression:
+ * --space-1 = 4px, --space-2 = 8px, ..., --space-14 = 160px
+ */
+:root {
+  --space-0: 0rem;
+  /* 0px */
+  --space-1: 0.25rem;
+  /* 4px */
+  --space-2: 0.5rem;
+  /* 8px */
+  --space-3: 0.75rem;
+  /* 12px */
+  --space-4: 1rem;
+  /* 16px */
+  --space-5: 1.25rem;
+  /* 20px */
+  --space-6: 1.5rem;
+  /* 24px */
+  --space-7: 2rem;
+  /* 32px */
+  --space-8: 2.5rem;
+  /* 40px */
+  --space-9: 3rem;
+  /* 48px */
+  --space-10: 4rem;
+  /* 64px */
+  --space-11: 5rem;
+  /* 80px */
+  --space-12: 6rem;
+  /* 96px */
+  --space-13: 8rem;
+  /* 128px */
+  --space-14: 10rem;
+  /* 160px */
+}
+
+:root {
+  /**
+   * A modular type scale based on a 4pt vertical grid. Ensures visual rhythm by aligning
+   * font sizes to multiples of 4px. Values are in rem (assuming 1rem = 16px).
+   *
+   * Scale progression (px): 12, 14, 16, 20, 24, 32, 40, 48, 64
+   *
+   * h1 {
+   *   font-size: var(--font-size-9); // 64px
+   * }
+   */
+  --font-size-1: calc(0.75rem * var(--type-scale));
+  /* 12px - small captions */
+  --font-size-2: calc(0.875rem * var(--type-scale));
+  /* 14px - body small */
+  --font-size-3: calc(1rem * var(--type-scale));
+  /* 16px - base body */
+  --font-size-4: calc(1.25rem * var(--type-scale));
+  /* 20px - subheadings */
+  --font-size-5: calc(1.5rem * var(--type-scale));
+  /* 24px - h6, buttons */
+  --font-size-6: calc(2rem * var(--type-scale));
+  /* 32px - h5/h4 */
+  --font-size-7: calc(2.5rem * var(--type-scale));
+  /* 40px - h3 */
+  --font-size-8: calc(3rem * var(--type-scale));
+  /* 48px - h2 */
+  --font-size-9: calc(4rem * var(--type-scale));
+  /* 64px - h1, hero titles */
+
+}
+
+/* Default scale factor, can be adjusted for larger/smaller text */
+:root {
+    --type-scale: 1;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --type-scale: 0.8; /* Reduce type scale for better readability on mobile */
+  }
+}
+
+:root {
+  /**
+   * Declares global font family variables for key text elements to ensure consistent typography styling
+   * across the application. Fonts are assigned based on their intended usage context (headers, body, menus).
+   * 
+   * --font-family-header : Used for headings and prominent titles (e.g., page banners).
+   * --font-family-body   : Used for general body text content.
+   * --font-family-menu   : Used for navigation menus and links.
+   * 
+   * h1 {
+   *   font-family: var(--font-family-header);
+   * }
+   * p {
+   *   font-family: var(--font-family-body);
+   * }
+   * nav a {
+   *   font-family: var(--font-family-menu);
+   * }
+   */
+  --font-family-header: "Josefin Sans", sans-serif;
+  --font-family-heading: "EB Garamond", serif;
+  --font-family-body: "EB Garamond", serif;
+  --font-family-menu: "Roboto", sans-serif;
+  
+  /**
+ * Defines standard font weight variables for consistent typography styling across the application.
+ * These variables map to common font weight values used in design systems and CSS:
+ * 
+ * --font-weight-thin    = 100 (Thin or Hairline)
+ * --font-weight-regular = 400 (Normal or Regular)
+ * --font-weight-bold    = 700 (Bold)
+ * 
+ * h1 {
+ *   font-weight: var(--font-weight-bold);
+ * }
+ */
+  --font-weight-thin: 100;
+  --font-weight-regular: 400;
+  --font-weight-medium:500;
+  --font-weight-semi-bold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extra-bold: 1000;
+}
+
+:root {
+  --text-spacing-looser: 0.2rem;
+  /* 1.7 */
+  --text-spacing-loose: 0.1rem;
+  /* 1.6 */
+  --text-spacing-normal: 0.05rem;
+  /* 1.5 */
+  --text-spacing-tighter: 0.025rem;
+
+  --text-height-loose: 1.75;
+  /* 1.75 */
+  --text-height-normal: 1.5;
+  /* 1.5 */
+  --text-height-tight: 1.25;
+  /* 1.25 */
+  --text-height-tighter: 1.15;
+}

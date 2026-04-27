@@ -1,0 +1,118 @@
+
+/* Dashboard Container */
+.admin-layout {
+  background-color: #f9fafb;
+
+  font-family: 'Inter', sans-serif;
+}
+
+.admin-main {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+
+
+.admin-title {
+  padding: 28px 32px 4px;
+}
+.admin-title h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+.admin-title p {
+  font-size: 14px;
+  color: #777;
+}
+/* Header & Alert */
+.urgent-banner {
+  background: #fef2f2;
+  border: 1px solid #fee2e2;
+  border-left: 5px solid #ef4444;
+  padding: 15px 20px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  color: #991b1b;
+}
+
+/* KPI Cards Section */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.stat-card h2 { font-size: 2rem; margin: 5px 0; color: #111827; }
+.stat-card p { font-size: 0.85rem; color: #6b7280; }
+
+/* Main Dashboard Grid (The 3 Columns) */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.8fr; /* Responsive 3-col */
+  gap: 20px;
+}
+
+.panel {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* Table Styling */
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.data-table th { text-align: left; color: #9ca3af; padding-bottom: 10px; font-weight: 500; }
+.data-table td { padding: 12px 0; border-top: 1px solid #f3f4f6; }
+
+/* Badges */
+.badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge.high { background: #fee2e2; color: #b91c1c; }
+.badge.med { background: #fef3c7; color: #92400e; }
+
+/* Map Container in Dashboard */
+.map-panel-container {
+  height: 300px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+/* Activity Feed */
+.activity-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+  font-size: 0.85rem;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; }
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}

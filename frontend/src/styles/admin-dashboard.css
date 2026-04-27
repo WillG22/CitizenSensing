@@ -1,0 +1,386 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.ad {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f9f8f6;
+  min-height: 100vh;
+  color: #1a1a1a;
+}
+
+.ad-inner {
+  padding: 24px 28px 48px;
+  max-width: 1200px;
+}
+
+/* ── Page header ── */
+.ad-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ad-page-header h1 { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; }
+.ad-page-header p  { font-size: 13px; color: #888; }
+
+.ad-period-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.ad-period-btn {
+  padding: 8px 16px;
+  border: 1.5px solid #e0ddd8;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #555;
+  transition: all 0.12s;
+}
+.ad-period-btn:hover  { background: #f5f3ef; }
+.ad-period-btn.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+
+.ad-export-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1.5px solid #e0ddd8;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #1a1a1a;
+}
+.ad-export-btn:hover { background: #f5f3ef; }
+
+/* ── Cards ── */
+.ad-card {
+  background: #fff;
+  border: 1px solid #e8e5e0;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+/* ── Stat grid ── */
+.ad-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ad-stat-label { font-size: 12px; color: #888; margin-bottom: 6px; }
+.ad-stat-value { font-size: 28px; font-weight: 700; color: #1a1a1a; line-height: 1; margin-bottom: 6px; }
+.ad-stat-value.green { color: #2e6b0a; }
+.ad-stat-value.blue  { color: #185fa5; }
+
+.ad-stat-trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.ad-stat-trend.up   { color: #2e6b0a; }
+.ad-stat-trend.down { color: #a32d2d; }
+.ad-stat-trend.neutral { color: #888; }
+
+/* ── Two-col grid ── */
+.ad-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.ad-three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.ad-two-col-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* ── Chart headings ── */
+.ad-chart-title { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px; }
+.ad-chart-sub   { font-size: 12px; color: #aaa; margin-bottom: 14px; }
+
+/* ── Bar chart (submissions over time) ── */
+.ad-bar-chart-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.ad-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 120px;
+  padding-bottom: 0;
+}
+
+.ad-bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 0;
+  flex: 1;
+}
+
+.ad-bar {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  min-height: 0;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+.ad-bar:hover { opacity: 0.8; }
+.ad-bar.submitted { background: #378add; }
+.ad-bar.resolved  { background: #639922; border-radius: 0; }
+
+.ad-bar-label {
+  font-size: 9px;
+  color: #bbb;
+  margin-top: 5px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ad-bar-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+}
+.ad-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #555;
+}
+.ad-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Donut chart ── */
+.ad-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.ad-donut-svg { flex-shrink: 0; }
+
+.ad-donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.ad-donut-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  gap: 8px;
+}
+
+.ad-donut-legend-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ad-donut-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ad-donut-legend-label { color: #333; }
+.ad-donut-legend-count { font-weight: 600; color: #1a1a1a; }
+.ad-donut-legend-pct   { color: #aaa; }
+
+/* ── Category bars ── */
+.ad-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  font-size: 12px;
+}
+.ad-cat-row:last-child { margin-bottom: 0; }
+.ad-cat-name  { width: 100px; color: #555; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.ad-cat-track { flex: 1; height: 6px; background: #f0ede8; border-radius: 999px; overflow: hidden; }
+.ad-cat-fill  { height: 100%; border-radius: 999px; }
+.ad-cat-count { width: 28px; text-align: right; color: #555; font-weight: 500; font-size: 12px; }
+.ad-cat-pct   { width: 32px; text-align: right; color: #aaa; font-size: 11px; }
+
+/* ── Resolution time bars ── */
+.ad-res-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.ad-res-row:last-child { margin-bottom: 0; }
+.ad-res-name  { width: 100px; color: #555; flex-shrink: 0; }
+.ad-res-track { flex: 1; height: 7px; background: #f0ede8; border-radius: 999px; overflow: hidden; }
+.ad-res-fill  { height: 100%; border-radius: 999px; }
+.ad-res-days  { width: 28px; text-align: right; color: #333; font-weight: 600; font-size: 12px; }
+
+/* ── User growth ── */
+.ad-growth-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 80px;
+  margin-bottom: 12px;
+}
+.ad-growth-bar {
+  flex: 1;
+  background: #7f77dd;
+  border-radius: 3px 3px 0 0;
+  min-height: 4px;
+  transition: opacity 0.15s;
+  cursor: pointer;
+}
+.ad-growth-bar:hover { opacity: 0.75; }
+
+.ad-growth-stats {
+  display: flex;
+  gap: 20px;
+}
+.ad-growth-stat-label { font-size: 11px; color: #aaa; margin-bottom: 2px; }
+.ad-growth-stat-value { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+.ad-growth-stat-value.green { color: #2e6b0a; }
+
+/* ── Top locations table ── */
+.ad-locations-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.ad-loc-export-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1.5px solid #e0ddd8;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #1a1a1a;
+}
+.ad-loc-export-btn:hover { background: #f5f3ef; }
+
+.ad-loc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.ad-loc-table th {
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #f0ede8;
+}
+.ad-loc-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #f5f3ef;
+  color: #333;
+  vertical-align: middle;
+}
+.ad-loc-table tr:last-child td { border-bottom: none; }
+.ad-loc-table tr:hover td { background: #faf9f7; }
+
+.ad-loc-num { color: #bbb; font-size: 12px; }
+.ad-loc-postcode { font-weight: 600; color: #1a1a1a; }
+
+.ad-loc-cat-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Sparkline bars */
+.ad-sparkline {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 20px;
+}
+.ad-spark-bar {
+  width: 4px;
+  border-radius: 1px;
+  min-height: 2px;
+}
+
+/* ── Platform insights ── */
+.ad-insight-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f3ef;
+  align-items: flex-start;
+}
+.ad-insight-item:last-child { border-bottom: none; }
+
+.ad-insight-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.ad-insight-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+.ad-insight-body {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Loading skeleton */
+.ad-skeleton {
+  background: #f0ede8;
+  border-radius: 4px;
+  animation: adpulse 1.4s ease-in-out infinite;
+}
+@keyframes adpulse { 0%,100%{opacity:1} 50%{opacity:0.4} }

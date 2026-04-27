@@ -1,0 +1,172 @@
+.dashboard-details {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* LEFT CARD */
+.recent-reports {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.table-header,
+.table-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 120px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.table-header {
+  font-weight: bold;
+  border-bottom: 1px solid #eee;
+}
+
+.table-row {
+  border-bottom: 1px solid #f3f3f3;
+}
+
+.title {
+  font-weight: 500;
+}
+
+/* STATUS BADGES */
+.status {
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.status.pending {
+  background: #f3e8d7;
+  color: #8a6d3b;
+}
+
+.status.flagged {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.status.resolved {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+/* BUTTON */
+.action-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+}
+
+.action-btn:hover {
+  background: #f5f5f5;
+}
+
+/* RIGHT CARD */
+.category-stats {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.category-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 40px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.bar {
+  background: #eee;
+  height: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fill {
+  background: #4a90e2;
+  height: 100%;
+  border-radius: 10px;
+}
+
+/* OVERLAY */
+.review-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 1000;
+}
+
+/* PANEL */
+.review-panel {
+  width: 400px;
+  height: 100%;
+  background: white;
+  padding: 20px;
+  overflow-y: auto;
+  box-shadow: -4px 0 10px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* IMAGE */
+.review-image {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* ACTION BUTTONS */
+.review-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.approve-btn {
+  flex: 1;
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.reject-btn {
+  flex: 1;
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.review-map {
+  margin-top: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+}
