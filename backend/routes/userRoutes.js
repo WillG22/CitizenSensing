@@ -12,7 +12,7 @@ router.get("/me", authMiddleware, async (req, res) => {
   try {
       const userId = req.user.id;
     const result = await pool.query(
-      `SELECT id, name, email, role, status FROM users WHERE id = $1`,
+      `SELECT id, name, email, role, postcode, status FROM users WHERE id = $1`,
       [userId]
     );
 
@@ -22,7 +22,7 @@ router.get("/me", authMiddleware, async (req, res) => {
     res.status(500).json({ message: "Error fetching current user" });
   }
 });
-// ── Get all users (admin only) ───────────────────────────────────────────────
+//  Get all users (admin only) ─
 router.get("/", authMiddleware, async (req, res) => {
   try {
     const result = await pool.query(`
@@ -41,7 +41,7 @@ GROUP BY u.id;
   }
 });
 
-// ── Get single user ──────────────────────────────────────────────────────────
+//  Get single user 
 router.get("/:id", authMiddleware, async (req, res) => {
   try {
     const result = await pool.query(
@@ -60,30 +60,23 @@ router.get("/:id", authMiddleware, async (req, res) => {
   }
 });
 
-// ── Update user (role, status, admin_note) ───────────────────────────────────
+//  Update user (role, status, admin_note) ─
 router.patch("/:id", authMiddleware, async (req, res) => {
-  try {
-    const { role, status, admin_note } = req.body;
-    const result = await pool.query(
-      `UPDATE users
-       SET role = COALESCE($1, role),
-           status = COALESCE($2, status),
-           admin_note = COALESCE($3, admin_note)
-       WHERE id = $4
-       RETURNING id, name, email, role, status, admin_note, postcode, created_at`,
-      [role, status, admin_note, req.params.id]
-    );
-
-
-    if (result.rows.length === 0) return res.status(404).json({ message: "User not found" });
-    res.json(result.rows[0]);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Error updating user" });
-  }
+  const { role, status, admin_note, postcode } = req.body; 
+  const result = await pool.query(
+    `UPDATE users 
+     SET role = COALESCE($1, role),
+         status = COALESCE($2, status),
+         admin_note = COALESCE($3, admin_note),
+         postcode = COALESCE($4, postcode)  
+     WHERE id = $5
+     RETURNING *`,
+    [role, status, admin_note, postcode, req.params.id]
+  );
+  res.json(result.rows[0]);
 });
 
-// ── Delete user ──────────────────────────────────────────────────────────────
+//  Delete user 
 router.delete("/:id", authMiddleware, async (req, res) => {
   try {
     await pool.query("DELETE FROM users WHERE id = $1", [req.params.id]);

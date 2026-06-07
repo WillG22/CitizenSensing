@@ -2,13 +2,13 @@ import { useEffect, useState, useMemo, useCallback } from "react";
 import axios from "axios";
 
 
-// ── Replace with your actual admin Header component ──────────────────────────
+//  Replace with your actual admin Header component 
 import AdminHeader from "../components/AdminHeader";
 
 const API        = "http://localhost:5001";
 const PAGE_SIZE  = 10;
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+//  Helpers 
 function formatDate(str) {
   if (!str) return "—";
   return new Date(str).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "2-digit" });
@@ -51,7 +51,7 @@ const CATEGORIES = [
   "Weather & Natural Events", "Community & Social Issues", "Utilities & Services",
 ];
 
-// ── Component ─────────────────────────────────────────────────────────────────
+//  Component ─
 export default function AdminReports() {
   const token = localStorage.getItem("token");
 
@@ -80,7 +80,7 @@ export default function AdminReports() {
   const [adminNote,       setAdminNote]       = useState("");
   const [saveSuccess,     setSaveSuccess]     = useState(false);
 
-  // ── Fetch ───────────────────────────────────────────────────────────────
+  //  Fetch ─
   const fetchReports = useCallback(async () => {
     setLoading(true);
     try {
@@ -106,7 +106,7 @@ export default function AdminReports() {
     }
   }, [selectedReport]);
 
-  // ── Filtering + sorting ─────────────────────────────────────────────────
+  //  Filtering + sorting ─
   const filtered = useMemo(() => {
     const now    = new Date();
     let results  = reports.filter((r) => {
@@ -146,7 +146,7 @@ export default function AdminReports() {
     return results;
   }, [reports, search, catFilter, sevFilter, statusFilter, dateFilter, sortCol, sortDir]);
 
-  // ── Stats ───────────────────────────────────────────────────────────────
+  //  Stats ─
   const stats = useMemo(() => ({
     all:     reports.length,
     pending: reports.filter((r) => !r.status || r.status === "pending").length,
@@ -154,7 +154,7 @@ export default function AdminReports() {
     resolved:reports.filter((r) => r.status === "resolved").length,
   }), [reports]);
 
-  // ── Pagination ──────────────────────────────────────────────────────────
+  //  Pagination 
   const totalPages   = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const paginated    = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const allChecked   = paginated.length > 0 && paginated.every((r) => selected.has(r.id));
@@ -177,7 +177,7 @@ export default function AdminReports() {
     setSelected((prev) => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
   };
 
-  // ── Bulk actions ────────────────────────────────────────────────────────
+  //  Bulk actions 
   const bulkUpdateStatus = async (status) => {
     try {
       await Promise.all([...selected].map((id) =>
@@ -204,7 +204,7 @@ export default function AdminReports() {
     } catch (err) { console.error(err); }
   };
 
-  // ── Save report changes ─────────────────────────────────────────────────
+  //  Save report changes ─
 //   const handleSave = async () => {
 //     try {
 //       await axios.patch(
@@ -254,7 +254,7 @@ const handleSave = async () => {
     } catch (err) { console.error(err); }
   };
 
-  // ── Export CSV ──────────────────────────────────────────────────────────
+  //  Export CSV 
   const exportCSV = () => {
     const rows = [
       ["ID", "Title", "Category", "Severity", "Status", "Address", "Date", "Confirms", "Upvotes"],
@@ -273,7 +273,7 @@ const handleSave = async () => {
     URL.revokeObjectURL(url);
   };
 
-  // ── Page numbers ────────────────────────────────────────────────────────
+  //  Page numbers 
   const pageNumbers = useMemo(() => {
     if (totalPages <= 5) return Array.from({ length: totalPages }, (_, i) => i + 1);
     if (page <= 3)       return [1, 2, 3, "...", totalPages];
@@ -281,14 +281,14 @@ const handleSave = async () => {
     return [1, "...", page - 1, page, page + 1, "...", totalPages];
   }, [page, totalPages]);
 
-  // ── Render ───────────────────────────────────────────────────────────────
+  //  Render ─
   return (
     <div className="ar">
       <AdminHeader />
 
       <div className="ar-body">
 
-        {/* ── Left panel ── */}
+        {/*  Left panel  */}
         <div className="ar-left">
 
           <div className="ar-page-header">
@@ -483,7 +483,7 @@ const handleSave = async () => {
           </div>
         </div>
 
-        {/* ── Right panel — detail ── */}
+        {/*  Right panel — detail  */}
         <div className="ar-right">
           {!selectedReport ? (
             <div className="ar-empty-state">

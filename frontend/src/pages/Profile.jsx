@@ -3,12 +3,12 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 
-// ── Replace with your actual Header component ────────────────────────────────
+//  Replace with your actual Header component 
 import Header from "../components/Header";
 
 const API = "http://localhost:5001";
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+//  Helpers 
 function parseDate(str) {
   if (!str) return new Date(0);
   if (/^\d{4}-\d{2}-\d{2}$/.test(str.slice(0, 10))) {
@@ -18,13 +18,13 @@ function parseDate(str) {
   return new Date(str);
 }
 
-function timeAgo(str) {
-  const diff = Math.floor((Date.now() - parseDate(str)) / 1000);
-  if (diff < 60)    return "just now";
-  if (diff < 3600)  return `${Math.floor(diff / 60)}m ago`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-  return `${Math.floor(diff / 86400)}d ago`;
-}
+// function timeAgo(str) {
+//   const diff = Math.floor((Date.now() - parseDate(str)) / 1000);
+//   if (diff < 60)    return "just now";
+//   if (diff < 3600)  return `${Math.floor(diff / 60)}m ago`;
+//   if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+//   return `${Math.floor(diff / 86400)}d ago`;
+// }
 
 function formatDate(str) {
   if (!str) return "—";
@@ -81,7 +81,7 @@ function pwStrength(pw) {
   return score;
 }
 
-// ── Badge definitions ─────────────────────────────────────────────────────────
+//  Badge definitions ─
 const BADGES = [
   { id: "first_report",    name: "First Report",       icon: "🌱", bg: "#eaf3de", earned: (r) => r.total >= 1         },
   { id: "map_maker",       name: "Map Maker",           icon: "📍", bg: "#e6f1fb", earned: (r) => r.total >= 3         },
@@ -102,7 +102,7 @@ function computeLevel(stats) {
   return                                                { name: "New Member",           icon: "👤", next: "First Reporter",   progress: 0, nextTarget: 1 };
 }
 
-// ── Nav items ─────────────────────────────────────────────────────────────────
+//  Nav items ─
 const NAV = [
   { id: "profile",      label: "My profile",         icon: "👤" },
   { id: "account",      label: "Account details",    icon: "🖇️" },
@@ -115,7 +115,7 @@ const NAV = [
   { id: "danger",       label: "Danger zone",        icon: "⚠️", danger: true },
 ];
 
-// ── Component ─────────────────────────────────────────────────────────────────
+//  Component ─
 export default function Profile() {
   const navigate      = useNavigate();
   const storedUser    = JSON.parse(localStorage.getItem("user") || "null");
@@ -147,11 +147,11 @@ export default function Profile() {
   const [pwError,      setPwError]      = useState("");
 
   
-  // ── Fetch user's reports ──────────────────────────────────────────────────
+  //  Fetch user's reports 
   const fetchReports = useCallback(async () => {
     setLoading(true);
     try {
-      // ── Replace with your actual my-reports endpoint ──
+      //  Replace with your actual my-reports endpoint 
       const res = await axios.get(`${API}/api/reports/my`, {
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -165,7 +165,7 @@ export default function Profile() {
 
   useEffect(() => { fetchReports(); }, [fetchReports]);
 
-  // ── Derived stats ─────────────────────────────────────────────────────────
+  //  Derived stats ─
   const stats = {
     total:     reports.length,
     resolved:  reports.filter((r) => r.status === "resolved").length,
@@ -176,12 +176,12 @@ export default function Profile() {
   const level        = computeLevel(stats);
   const earnedBadges = BADGES.map((b) => ({ ...b, isEarned: b.earned(stats) }));
 
-  // ── Handlers ──────────────────────────────────────────────────────────────
+  //  Handlers 
   const handleSaveAccount = async () => {
     setAccountError("");
     try {
       const res = await axios.patch(
-        // ── Replace with your actual user update endpoint ──
+        //  Replace with your actual user update endpoint 
         `${API}/api/users/${storedUser?.id}`,
         { name: `${firstName} ${lastName}`.trim(), email, display_name: displayName, phone },
         { headers: { Authorization: `Bearer ${token}` } }
@@ -225,7 +225,7 @@ export default function Profile() {
     if (newPw.length < 8) { setPwError("Password must be at least 8 characters."); return; }
     if (newPw !== confirmPw) { setPwError("Passwords do not match."); return; }
     try {
-      // ── Replace with your actual change-password endpoint ──
+      //  Replace with your actual change-password endpoint 
       await axios.post(
         `${API}/api/auth/change-password`,
         { currentPassword: currentPw, newPassword: newPw },
@@ -257,11 +257,11 @@ export default function Profile() {
 
   const Sk = ({ w, h }) => <div className="pf-skeleton" style={{ width: w, height: h }} />;
 
-  // ── Render panels ─────────────────────────────────────────────────────────
+  //  Render panels ─
   const renderPanel = () => {
     switch (activePanel) {
 
-      // ── My Profile ──────────────────────────────────────────────────────
+      //  My Profile 
       case "profile": return (
         <div className="pf-panel">
           <div className="pf-profile-top">
@@ -334,7 +334,7 @@ export default function Profile() {
         </div>
       );
 
-      // ── Account Details ─────────────────────────────────────────────────
+      //  Account Details ─
       case "account": return (
         <div className="pf-panel">
           <div className="pf-panel-header">
@@ -375,7 +375,7 @@ export default function Profile() {
 
     
 
-      // ── Home Area ────────────────────────────────────────────────────────
+      //  Home Area 
       case "home_area": return (
         <div className="pf-panel">
           <div className="pf-panel-header">
@@ -404,7 +404,7 @@ export default function Profile() {
         </div>
       );
 
-      // ── Security ─────────────────────────────────────────────────────────
+      //  Security ─
       case "security": return (
         <div className="pf-panel">
           <div className="pf-panel-header">
@@ -440,7 +440,7 @@ export default function Profile() {
         </div>
       );
 
-      // ── My Activity ──────────────────────────────────────────────────────
+      //  My Activity 
       case "activity": return (
         <div className="pf-panel">
           <div className="pf-panel-header">
@@ -473,7 +473,7 @@ export default function Profile() {
         </div>
       );
 
-      // ── Badges & Reputation ──────────────────────────────────────────────
+      //  Badges & Reputation 
       case "badges": return (
         <div className="pf-panel">
           <div className="pf-panel-header">
@@ -523,7 +523,7 @@ export default function Profile() {
         </div>
       );
 
-      // ── Danger Zone ──────────────────────────────────────────────────────
+      //  Danger Zone 
       case "danger": return (
         <div className="pf-panel">
           <div className="pf-panel-header">

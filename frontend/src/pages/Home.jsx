@@ -143,7 +143,7 @@ useEffect(() => {
     }).catch(console.error);
   }, []);
 
-  // ── Geolocation for Near me tab ──────────────────────────────────────────
+  //  Geolocation for Near me tab 
   const requestLocation = useCallback(() => {
     return new Promise((resolve, reject) => {
       if (!navigator.geolocation) { reject("Geolocation not supported"); return; }
@@ -166,7 +166,7 @@ useEffect(() => {
     }
   };
 
-  // ── Search ───────────────────────────────────────────────────────────────
+  //  Search ─
   const handleSearch = async () => {
     if (!search) return;
     try {
@@ -180,7 +180,7 @@ useEffect(() => {
     } catch (err) { console.error(err); }
   };
 
-  // ── Filters ──────────────────────────────────────────────────────────────
+  //  Filters 
   const toggleCategory = (name) =>
     setActiveCategories((prev) =>
       prev.includes(name) ? prev.filter((c) => c !== name) : [...prev, name]);
@@ -219,7 +219,7 @@ useEffect(() => {
   const cardReports = [...tabFiltered]
     .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
     .slice(0, visibleCount);
-  // ── Interactions ─────────────────────────────────────────────────────────
+  //  Interactions ─
   const handleConfirm = async (e, id) => {
     e.stopPropagation();
     try {
@@ -338,7 +338,7 @@ useEffect(() => {
 
       <div className="home-layout">
 
-        {/* ── Sidebar ── */}
+        {/*  Sidebar  */}
         <div className="home-sidebar">
           <div className="home-sidebar-section">
             <div className="home-sidebar-label">Category</div>
@@ -388,7 +388,7 @@ useEffect(() => {
           </div>
         </div>
 
-        {/* ── Right column ── */}
+        {/*  Right column  */}
         <div className="home-right">
 
           <div className="home-map-wrap">
@@ -508,7 +508,7 @@ useEffect(() => {
            
           </div>
 
-          {/* ── Recent reports ── */}
+          {/*  Recent reports  */}
           <div className="home-recent">
             <div className="home-recent-header">
               <span className="home-recent-title">Recent reports near you</span>

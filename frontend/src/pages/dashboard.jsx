@@ -117,6 +117,7 @@ const fetchMyReports = useCallback(async () => {
 
   // Fetch Nearby Reports
 const fetchNearbyReports = useCallback(async () => {
+   console.log("Fetching nearby with postcode:", postcode);
   if (!postcode) return;
 
   try {
@@ -147,14 +148,14 @@ useEffect(() => {
 
 
 
-  // ── Stats ──────────────────────────────────────────────────────────────
+  //  Stats 
   const totalSubmitted = myReports.length;
   const resolved       = myReports.filter((r) => r.status === "resolved").length;
   const underReview    = myReports.filter((r) => !r.status || r.status === "pending" || r.status === "flagged").length;
   const communityVerifications = myReports.reduce((sum, r) => sum + (r.confirms || 0), 0);
   const resolutionRate = totalSubmitted > 0 ? Math.round((resolved / totalSubmitted) * 100) : 0;
 
-  // ── Insights (derived from real data) ─────────────────────────────────
+  //  Insights (derived from real data) ─
   const insights = useMemo(() => {
     const now   = new Date();
     const month = now.getMonth();
@@ -188,7 +189,7 @@ useEffect(() => {
     return { thisWaste, lastWaste, wasteUp, wastePct, thisResolved, lastResolved };
   }, [nearbyReports, myReports]);
 
-  // ── Activity breakdown ─────────────────────────────────────────────────
+  //  Activity breakdown ─
   const activityBreakdown = useMemo(() => {
     const counts = {};
     myReports.forEach((r) => {
@@ -201,7 +202,7 @@ useEffect(() => {
       .map(([cat, count]) => ({ cat, count, pct: Math.round((count / max) * 100) }));
   }, [myReports]);
 
-  // ── Filtered reports ──────────────────────────────────────────────────
+  //  Filtered reports 
   const filteredReports = myReports.filter((r) => {
     const matchesTab =
       activeTab === "All" ||
@@ -244,7 +245,7 @@ useEffect(() => {
         <p>Track your reports and see what's happening in your area</p>
       </div>
 
-      {/* ── Stats ── */}
+      {/*  Stats  */}
       <div className="db-stats">
         <div className="db-stat">
           <div className="db-stat-label">Total submitted</div>
@@ -268,7 +269,7 @@ useEffect(() => {
         </div>
       </div>
 
-      {/* ── Insights ── */}
+      {/*  Insights  */}
       <div className="db-insights-label">Insights &amp; suggestions for your area</div>
       <div className="db-insights">
 
@@ -301,7 +302,7 @@ useEffect(() => {
               <span className="db-insight-bar-val">{insights.lastWaste}</span>
             </div>
           </div>
-          <button className="db-insight-btn" onClick={() => navigate("/")}>View waste reports near you</button>
+          <button className="db-insight-btn" onClick={() => navigate("/home")}>View waste reports near you</button>
         </div>
 
         <div className="db-insight-card">
@@ -329,7 +330,7 @@ useEffect(() => {
               );
             })}
           </div>
-          <button className="db-insight-btn" onClick={() => navigate("/")}>See reports on map</button>
+          <button className="db-insight-btn" onClick={() => navigate("/home")}>See reports on map</button>
         </div>
 
         <div className="db-insight-card">
@@ -363,7 +364,7 @@ useEffect(() => {
 
       </div>
 
-      {/* ── Main grid ── */}
+      {/*  Main grid  */}
       <div className="db-main">
 
         {/* Reports panel */}
@@ -504,7 +505,7 @@ useEffect(() => {
           </table>
         </div>
 
-        {/* ── Sidebar ── */}
+        {/*  Sidebar  */}
         <div className="db-sidebar">
 
           {/* Near your home */}

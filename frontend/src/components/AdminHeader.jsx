@@ -12,7 +12,7 @@ function Header() {
 
   return (
     <header>
-      <div className="logo">MyWebsite</div>
+      <div className="logo">Admin CitizenSense</div>
       <nav>
         <Link to="/Adminhome">Home</Link>
         <Link to="/Admindashboard">Dashboard</Link>

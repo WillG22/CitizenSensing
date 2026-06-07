@@ -16,7 +16,7 @@ import "../src/styles/main.css";
 import Dashboard from "./pages/Dashboard";
 import AdminReport from "./pages/AdminReport";
 import AdminUsers from "./pages/AdminUsers";
-import AdminProfile from "./pages/AdminProfile";
+// import AdminProfile from "./pages/AdminProfile";
 
 function App() {
   return (
@@ -36,7 +36,7 @@ function App() {
     <Route path="/Admindashboard" element={<Admindashboard />} />
     <Route path="/AdminReport" element={<AdminReport />} />
         <Route path="/AdminUsers" element={<AdminUsers />} />
-           <Route path="/AdminProfile" element={<AdminProfile />} />
+           {/* <Route path="/AdminProfile" element={<AdminProfile />} /> */}
       </Routes>
     </Router>
   );

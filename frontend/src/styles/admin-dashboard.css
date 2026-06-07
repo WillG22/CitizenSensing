@@ -9,10 +9,10 @@
 
 .ad-inner {
   padding: 24px 28px 48px;
-  max-width: 1200px;
+
 }
 
-/* ── Page header ── */
+/*  Page header  */
 .ad-page-header {
   display: flex;
   justify-content: space-between;
@@ -56,7 +56,7 @@
 }
 .ad-export-btn:hover { background: #f5f3ef; }
 
-/* ── Cards ── */
+/*  Cards  */
 .ad-card {
   background: #fff;
   border: 1px solid #e8e5e0;
@@ -64,7 +64,7 @@
   padding: 18px 20px;
 }
 
-/* ── Stat grid ── */
+/*  Stat grid  */
 .ad-stats {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -88,7 +88,7 @@
 .ad-stat-trend.down { color: #a32d2d; }
 .ad-stat-trend.neutral { color: #888; }
 
-/* ── Two-col grid ── */
+/*  Two-col grid  */
 .ad-two-col {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -110,11 +110,11 @@
   margin-bottom: 14px;
 }
 
-/* ── Chart headings ── */
+/*  Chart headings  */
 .ad-chart-title { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px; }
 .ad-chart-sub   { font-size: 12px; color: #aaa; margin-bottom: 14px; }
 
-/* ── Bar chart (submissions over time) ── */
+/*  Bar chart (submissions over time)  */
 .ad-bar-chart-wrap {
   width: 100%;
   overflow: hidden;
@@ -175,7 +175,7 @@
   flex-shrink: 0;
 }
 
-/* ── Donut chart ── */
+/*  Donut chart  */
 .ad-donut-wrap {
   display: flex;
   align-items: center;
@@ -217,7 +217,7 @@
 .ad-donut-legend-count { font-weight: 600; color: #1a1a1a; }
 .ad-donut-legend-pct   { color: #aaa; }
 
-/* ── Category bars ── */
+/*  Category bars  */
 .ad-cat-row {
   display: flex;
   align-items: center;
@@ -232,7 +232,7 @@
 .ad-cat-count { width: 28px; text-align: right; color: #555; font-weight: 500; font-size: 12px; }
 .ad-cat-pct   { width: 32px; text-align: right; color: #aaa; font-size: 11px; }
 
-/* ── Resolution time bars ── */
+/*  Resolution time bars  */
 .ad-res-row {
   display: flex;
   align-items: center;
@@ -246,7 +246,7 @@
 .ad-res-fill  { height: 100%; border-radius: 999px; }
 .ad-res-days  { width: 28px; text-align: right; color: #333; font-weight: 600; font-size: 12px; }
 
-/* ── User growth ── */
+/*  User growth  */
 .ad-growth-bars {
   display: flex;
   align-items: flex-end;
@@ -272,7 +272,7 @@
 .ad-growth-stat-value { font-size: 14px; font-weight: 700; color: #1a1a1a; }
 .ad-growth-stat-value.green { color: #2e6b0a; }
 
-/* ── Top locations table ── */
+/*  Top locations table  */
 .ad-locations-header {
   display: flex;
   justify-content: space-between;
@@ -344,7 +344,7 @@
   min-height: 2px;
 }
 
-/* ── Platform insights ── */
+/*  Platform insights  */
 .ad-insight-item {
   display: flex;
   gap: 12px;

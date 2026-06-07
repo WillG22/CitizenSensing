@@ -9,15 +9,15 @@
 
 .ah-inner {
   padding: 24px 28px 48px;
-  max-width: 1100px;
+
 }
 
-/* ── Page header ── */
+/*  Page header  */
 .ah-page-header { margin-bottom: 18px; }
 .ah-page-header h1 { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; }
 .ah-page-header p  { font-size: 13px; color: #888; }
 
-/* ── Alert banner ── */
+/*  Alert banner  */
 .ah-alert {
   display: flex;
   align-items: center;
@@ -62,7 +62,7 @@
 }
 .ah-dismiss-btn:hover { background: #f5f3ef; }
 
-/* ── Action cards grid ── */
+/*  Action cards grid  */
 .ah-action-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -94,7 +94,7 @@
 .ah-action-label { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
 .ah-action-sub   { font-size: 12px; color: #888; line-height: 1.4; }
 
-/* ── Stat cards grid ── */
+/*  Stat cards grid  */
 .ah-stat-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -125,7 +125,7 @@
 }
 .ah-stat-link:hover { text-decoration: underline; }
 
-/* ── Main three-column grid ── */
+/*  Main three-column grid  */
 .ah-main {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
@@ -133,7 +133,7 @@
   align-items: start;
 }
 
-/* ── Shared card ── */
+/*  Shared card  */
 .ah-card {
   background: #fff;
   border: 1px solid #e8e5e0;
@@ -166,7 +166,7 @@
 }
 .ah-view-all-btn:hover { background: #f5f3ef; }
 
-/* ── Priority queue table ── */
+/*  Priority queue table  */
 .ah-queue-table {
   width: 100%;
   border-collapse: collapse;
@@ -234,7 +234,7 @@
 .ah-status.in-progress  { background: #e6f1fb; color: #185fa5; }
 .ah-status.resolved     { background: #eaf3de; color: #2e6b0a; }
 
-/* ── Middle column ── */
+/*  Middle column  */
 .ah-middle { display: flex; flex-direction: column; gap: 14px; }
 
 /* Hotspots map placeholder */
@@ -296,7 +296,7 @@
 .ah-hotspot-fill { height: 100%; border-radius: 999px; }
 .ah-hotspot-count { font-size: 11px; color: #888; }
 
-/* ── Right column ── */
+/*  Right column  */
 .ah-right { display: flex; flex-direction: column; gap: 14px; }
 
 /* Live activity */
@@ -362,10 +362,16 @@
   color: #185fa5;
 }
 
-/* ── Skeleton ── */
+/*  Skeleton  */
 .ah-skeleton {
   background: #f0ede8;
   border-radius: 4px;
   animation: ahpulse 1.4s ease-in-out infinite;
+}
+
+.ah-card .leaflet-container {
+  height: 200px;
+  width: 100%;
+  border-radius: 0;
 }
 @keyframes ahpulse { 0%,100%{opacity:1} 50%{opacity:0.4} }

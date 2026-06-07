@@ -1,286 +1,14 @@
-// import { useEffect, useState } from "react";
-// import axios from "axios";
-// import AdminHeader from "../components/AdminHeader";
-// import Map from "../components/Map"; // Your Map Component
-
-
-// function AdminHome() {
-//   const [reports, setReports] = useState([]);
-//   const userRaw = localStorage.getItem("user");
-//   const user = userRaw ? JSON.parse(userRaw) : null;
-// const [showAlert, setShowAlert] = useState(true);
-// const [users, setUsers] = useState([]);
-
-// const recentHighSeverity = reports.filter((r) => {
-//   if (!r.created_at) return false;
-
-//   const created = new Date(r.created_at);
-//   const now = new Date();
-//   const diffHours = (now - created) / (1000 * 60 * 60);
-
-//   return r.severity === "High" && diffHours <= 24;
-// });
-
-// const showSpike = recentHighSeverity.length >= 3;
-
-
-//   const fetchReports = async () => {
-//     try {
-//       const res = await axios.get("http://localhost:5001/api/reports");
-//       setReports(res.data);
-//     } catch (err) { console.error(err); }
-//   };
-
-
-// const fetchUsers = async () => {
-//   try {
-//     const res = await axios.get("http://localhost:5001/api/users/recent");
-//     setUsers(res.data);
-//   } catch (err) {
-//     console.error(err);
-//   }
-// };
-
-// useEffect(() => {
-//   fetchReports();
-//   fetchUsers();
-// }, []);
-
-//   const today = new Date().toLocaleDateString("en-GB", {
-//     weekday: "long", day: "numeric", month: "long", year: "numeric",
-//   });
-
-// const pendingReports = reports.filter(
-//   (r) => r.status === "Pending" || r.status === "Under review"
-// );
-
-// const oldestPending = pendingReports.reduce((oldest, r) => {
-//   if (!r.created_at) return oldest;
-//   if (!oldest) return r;
-
-//   return new Date(r.created_at) < new Date(oldest.created_at)
-//     ? r
-//     : oldest;
-// }, null);
-
-// const oldestDays = oldestPending
-//   ? Math.floor(
-//       (new Date() - new Date(oldestPending.created_at)) /
-//         (1000 * 60 * 60 * 24)
-//     )
-//   : 0;
-
-// const priorityReports = [...reports].sort((a, b) => {
-//   const severityOrder = { High: 3, Medium: 2, Low: 1 };
-// console.log("REPORT TIMES:", reports.map(r => r.created_at));
-// console.log("USER TIMES:", users.map(u => u.created_at));
-//   return (
-//     (severityOrder[b.severity] || 0) -
-//       (severityOrder[a.severity] || 0) ||
-//     new Date(b.created_at) - new Date(a.created_at)
-//   );
-// });
-
-// const hotspots = {};
-
-// reports.forEach((r) => {
-//   if (!r.address) return;
-
-//   const area = r.address.split(",")[0]; // simple area extraction
-
-//   if (!hotspots[area]) {
-//     hotspots[area] = { count: 0, categories: {} };
-//   }
-
-//   hotspots[area].count++;
-
-//   hotspots[area].categories[r.category] =
-//     (hotspots[area].categories[r.category] || 0) + 1;
-// });
-
-// const hotspotList = Object.entries(hotspots)
-//   .map(([area, data]) => ({
-//     area,
-//     count: data.count,
-//     topCategory: Object.entries(data.categories).sort(
-//       (a, b) => b[1] - a[1]
-//     )[0]?.[0],
-//   }))
-//   .sort((a, b) => b.count - a.count);
-
-// const activityFeed = [
-//   // Reports
-//   ...reports.map((r) => ({
-//     type: "report",
-//     text: `New report: ${r.title}`,
-//     time: r.created_at,
-//   })),
-
-//   // Users
-//   ...users.map((u) => ({
-//     type: "user",
-//     text: `New user registered — ${u.email}`,
-//     time: u.created_at,
-//   })),
-// ];
-// // Sort by newest first
-// activityFeed.sort((a, b) => new Date(b.time) - new Date(a.time));
-
-// // Limit
-// const recentActivity = activityFeed.slice(0, 5);
-
-//   return (
-//     <div className="admin-layout">
-//       <AdminHeader />
-      
-//       <main className="admin-main">
-//         <div className="admin-title">
-//           <h1 >Good morning, Admin</h1>
-//           <p >{today} — here’s what needs your attention</p>
-//         </div>
-
-//         {/* Urgent Alert */}
-//         {showSpike && showAlert && (
-//   <div className="urgent-banner">
-//     <div>
-//       <strong>⚠️ Urgent:</strong> {recentHighSeverity.length} high severity reports in last 24h
-//       <span
-//         onClick={() => setStatusFilter?.("Pending")}
-//         style={{ textDecoration: "underline", marginLeft: "10px", cursor: "pointer" }}
-//       >
-//         Review now →
-//       </span>
-//     </div>
-
-//     <button onClick={() => setShowAlert(false)}>Dismiss</button>
-//   </div>
-// )}
-
-//         {/* 4 KPI Cards */}
-//         <div className="stats-grid">
-//           <div className="stat-card">
-//             <p>Total reports</p>
-//             <h2>{reports.length}</h2>
-//             <p style={{ color: '#10b981' }}>+12 since yesterday</p>
-//           </div>
-//           <div className="stat-card">
-//           <h2 style={{ color: '#d97706' }}>{pendingReports.length}</h2>
-// <p>oldest is {oldestDays} days ago</p>
-//           </div>
-//           <div className="stat-card">
-//             <p>Registered users</p>
-//             <h2>1,047</h2>
-//             <p>+4 today</p>
-//           </div>
-//           <div className="stat-card">
-//             <p>Avg resolution time</p>
-//             <h2>6d</h2>
-//             <p style={{ color: '#10b981' }}>2 days faster</p>
-//           </div>
-//         </div>
-
-//         {/* 3-Column Dashboard Body */}
-//         <div className="dashboard-grid">
-          
-//           {/* Column 1: Priority Queue */}
-//           <section className="panel">
-//             <div className="panel-header">
-//               <h3>Priority queue</h3>
-//               <button className="view-all-btn">View all</button>
-//             </div>
-//             <table className="data-table">
-//               <thead>
-//                 <tr><th>Report</th><th>Category</th><th>Severity</th></tr>
-//               </thead>
-//               <tbody>
-//          {priorityReports.slice(0, 5).map(r => (
-//                   <tr key={r.id}>
-//                     <td>{r.title || "Fly-tipping..."}</td>
-//                     <td>{r.category?.substring(0, 5)}...</td>
-//                     <td><span className={`badge ${r.severity === 'High' ? 'high' : 'med'}`}>{r.severity || 'High'}</span></td>
-//                   </tr>
-//                 ))}
-//               </tbody>
-//             </table>
-//           </section>
-
-//           {/* Column 2: Hotspots & Real-time Map */}
-//           <section className="panel">
-//             <div className="panel-header">
-//               <h3>Report hotspots</h3>
-//               <button className="view-all-btn">Open map</button>
-//             </div>
-//             <div className="map-panel-container">
-//               <Map 
-//                 reports={reports} 
-//                 zoom={11} 
-//                 style={{ height: '100%', width: '100%' }}
-//                 showUserMarker={false}
-//               />
-//             </div>
-//             <div className="hotspot-list">
-//              {hotspotList.slice(0, 3).map((h, i) => (
-//   <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0" }}>
-//     <div>
-//       <strong>{h.area}</strong>
-//       <br />
-//       <small>Mostly {h.topCategory}</small>
-//     </div>
-//     <div style={{ color: "#ef4444", fontWeight: "bold" }}>
-//       {h.count} reports
-//     </div>
-//   </div>
-// ))}
-//             </div>
-//           </section>
-
-//           {/* Column 3: Activity & Users */}
-//           <section className="panel">
-//             <h3>Live activity</h3>
-//             <div style={{ marginTop: '15px' }}>
-//        {recentActivity.map((a, i) => (
-//   <div key={i} className="activity-item">
-
-//     <div
-//       className="dot"
-//       style={{
-//         background:
-//           a.type === "user"
-//             ? "#3b82f6"   // blue
-//             : "#ef4444",  // red
-//       }}
-//     ></div>
-
-//     <div>
-//       <p>{a.text}</p>
-//       <small>{new Date(a.time).toLocaleTimeString()}</small>
-//     </div>
-
-//   </div>
-// ))}
-             
-//             </div>
-//           </section>
-
-//         </div>
-//       </main>
-//     </div>
-//   );
-// }
-
-// export default AdminHome;
-
 import { useEffect, useState, useMemo, useCallback } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import Map from "../components/Map";
 
-
-// ── Replace with your actual admin Header component ──────────────────────────
+//  Replace with your actual admin Header component 
 import AdminHeader from "../components/AdminHeader";
 
 const API = "http://localhost:5001";
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+//  Helpers 
 function parseDate(str) {
   if (!str) return new Date(0);
   if (typeof str === "string" && /^\d{4}-\d{2}-\d{2}$/.test(str.slice(0, 10))) {
@@ -366,7 +94,7 @@ function buildActivityFeed(reports, users) {
   return events.filter((e) => e.time).sort((a, b) => parseDate(b.time) - parseDate(a.time)).slice(0, 6);
 }
 
-// ── Component ─────────────────────────────────────────────────────────────────
+//  Component ─
 export default function AdminHome() {
   const navigate        = useNavigate();
   const user            = JSON.parse(localStorage.getItem("user") || "null");
@@ -572,9 +300,15 @@ export default function AdminHome() {
             <div className="ah-card">
               <div className="ah-card-header">
                 <span className="ah-card-title">Report hotspots</span>
-                <button className="ah-open-map-btn" onClick={() => navigate("/admin/map")}>Open map →</button>
+ 
               </div>
-              <div className="ah-map-placeholder">Heatmap loads here</div>
+                <Map
+      reports={reports}
+      center={[51.4816, -3.1791]}
+      zoom={11}
+      showUserMarker={false}
+      style={{ height: 200, width: "100%" }}
+    />
               {loading
                 ? <div style={{ padding:14 }}><Sk w="100%" h={60} /></div>
                 : hotspots.length === 0

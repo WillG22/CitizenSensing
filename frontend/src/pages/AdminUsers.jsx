@@ -2,13 +2,13 @@ import { useEffect, useState, useMemo, useCallback } from "react";
 import axios from "axios";
 
 
-// ── Replace with your actual admin Header component ──────────────────────────
+//  Replace with your actual admin Header component 
 import AdminHeader from "../components/AdminHeader";
 
 const API       = "http://localhost:5001";
 const PAGE_SIZE = 8;
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+//  Helpers ─
 function formatDate(str) {
   if (!str) return "—";
   return new Date(str).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "2-digit" });
@@ -55,10 +55,10 @@ function userStatusLabel(status) {
   return status.charAt(0).toUpperCase() + status.slice(1);
 }
 
-const ROLE_OPTIONS    = ["user", "mod", "admin"];
+const ROLE_OPTIONS    = ["user", "admin"];
 const STATUS_OPTIONS  = ["active", "new", "flagged", "banned"];
 
-// ── Component ─────────────────────────────────────────────────────────────────
+//  Component ─
 export default function AdminUsers() {
   const token = localStorage.getItem("token");
 
@@ -87,11 +87,11 @@ export default function AdminUsers() {
   const [adminNote,      setAdminNote]      = useState("");
   const [saveSuccess,    setSaveSuccess]    = useState(false);
 
-  // ── Fetch ────────────────────────────────────────────────────────────────
+  //  Fetch 
   const fetchUsers = useCallback(async () => {
     setLoading(true);
     try {
-      // ── Replace with your actual users endpoint ──
+      //  Replace with your actual users endpoint 
       const res = await axios.get(`${API}/api/users`, {
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -128,7 +128,7 @@ export default function AdminUsers() {
     }
   }, [selectedUser, fetchUserReports]);
 
-  // ── Filtering + sorting ──────────────────────────────────────────────────
+  //  Filtering + sorting 
   const filtered = useMemo(() => {
     let result = users.filter((u) => {
       const q = search.toLowerCase();
@@ -162,7 +162,7 @@ export default function AdminUsers() {
     return result;
   }, [users, search, roleFilter, statusFilter, activityFilter, sortCol, sortDir]);
 
-  // ── Stats ────────────────────────────────────────────────────────────────
+  //  Stats 
   const stats = useMemo(() => {
     const thirtyDaysAgo = new Date();
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
@@ -174,7 +174,7 @@ export default function AdminUsers() {
     };
   }, [users]);
 
-  // ── Pagination ────────────────────────────────────────────────────────────
+  //  Pagination 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const paginated  = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const allChecked = paginated.length > 0 && paginated.every((u) => selected.has(u.id));
@@ -197,7 +197,7 @@ export default function AdminUsers() {
     setSelected((prev) => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
   };
 
-  // ── Bulk actions ──────────────────────────────────────────────────────────
+  //  Bulk actions 
   const bulkUpdateStatus = async (status) => {
     try {
       await Promise.all([...selected].map((id) =>
@@ -224,7 +224,7 @@ export default function AdminUsers() {
     } catch (err) { console.error(err); }
   };
 
-  // ── Save user changes ─────────────────────────────────────────────────────
+  //  Save user changes ─
   const handleSave = async () => {
     try {
       await axios.patch(
@@ -253,7 +253,7 @@ export default function AdminUsers() {
     } catch (err) { console.error(err); }
   };
 
-  // ── Export CSV ────────────────────────────────────────────────────────────
+  //  Export CSV 
   const exportCSV = () => {
     const rows = [
       ["ID", "Name", "Email", "Role", "Status", "Reports", "Postcode", "Joined"],
@@ -272,7 +272,7 @@ export default function AdminUsers() {
     URL.revokeObjectURL(url);
   };
 
-  // ── Page numbers ──────────────────────────────────────────────────────────
+  //  Page numbers 
   const pageNumbers = useMemo(() => {
     if (totalPages <= 5) return Array.from({ length: totalPages }, (_, i) => i + 1);
     if (page <= 3)       return [1, 2, 3, "...", totalPages];
@@ -280,14 +280,14 @@ export default function AdminUsers() {
     return [1, "...", page - 1, page, page + 1, "...", totalPages];
   }, [page, totalPages]);
 
-  // ── Render ────────────────────────────────────────────────────────────────
+  //  Render 
   return (
     <div className="au">
       <AdminHeader />
 
       <div className="au-body">
 
-        {/* ── Left panel ── */}
+        {/*  Left panel  */}
         <div className="au-left">
 
           <div className="au-page-header">
@@ -478,7 +478,7 @@ export default function AdminUsers() {
           </div>
         </div>
 
-        {/* ── Right panel — user detail ── */}
+        {/*  Right panel — user detail  */}
         <div className="au-right">
           {!selectedUser ? (
             <div className="au-empty-state">

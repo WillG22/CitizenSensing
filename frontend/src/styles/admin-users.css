@@ -7,14 +7,14 @@
   color: #1a1a1a;
 }
 
-/* ── Layout ── */
+/*  Layout  */
 .au-body {
   display: grid;
   grid-template-columns: 560px 1fr;
   min-height: calc(100vh - 57px);
 }
 
-/* ── Left panel ── */
+/*  Left panel  */
 .au-left {
   border-right: 1px solid #e8e5e0;
   background: #fff;
@@ -23,7 +23,7 @@
   overflow: hidden;
 }
 
-/* ── Page header ── */
+/*  Page header  */
 .au-page-header {
   display: flex;
   justify-content: space-between;
@@ -59,7 +59,7 @@
 }
 .au-export-btn:hover { background: #f5f3ef; }
 
-/* ── Stat pills ── */
+/*  Stat pills  */
 .au-stats {
   display: flex;
   gap: 10px;
@@ -98,7 +98,7 @@
   line-height: 1.3;
 }
 
-/* ── Filters ── */
+/*  Filters  */
 .au-filters {
   padding: 14px 24px;
   display: flex;
@@ -178,7 +178,7 @@
 .au-bulk-btn.danger { color: #a32d2d; border-color: #f7c1c1; }
 .au-bulk-btn.danger:hover { background: #fcebeb; }
 
-/* ── Table ── */
+/*  Table  */
 .au-table-wrap { flex: 1; overflow-y: auto; }
 
 .au-table {
@@ -275,7 +275,7 @@
   max-width: 90px;
 }
 
-/* ── Pagination ── */
+/*  Pagination  */
 .au-pagination {
   display: flex;
   align-items: center;
@@ -306,7 +306,7 @@
 .au-page-btn:disabled { opacity: 0.35; cursor: default; }
 .au-page-ellipsis { font-size: 13px; color: #aaa; padding: 0 4px; }
 
-/* ── Right panel ── */
+/*  Right panel  */
 .au-right {
   background: #f9f8f6;
   display: flex;
@@ -325,7 +325,7 @@
 }
 .au-empty-state p { font-size: 13px; }
 
-/* ── User detail card ── */
+/*  User detail card  */
 .au-detail {
   width: 100%;
   max-width: 420px;

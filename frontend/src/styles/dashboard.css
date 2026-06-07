@@ -7,7 +7,7 @@
   color: #1a1a1a;
 }
 
-/* ── Page header ── */
+/*  Page header  */
 .db-page-header {
   padding: 28px 32px 4px;
 }
@@ -22,7 +22,7 @@
   color: #777;
 }
 
-/* ── Stats grid ── */
+/*  Stats grid  */
 .db-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -55,7 +55,7 @@
 }
 .db-stat-sub.green { color: #3b7c0f; }
 
-/* ── Insights section ── */
+/*  Insights section  */
 .db-insights-label {
   font-size: 11px;
   font-weight: 600;
@@ -151,7 +151,7 @@
 }
 .db-insight-btn:hover { background: #f5f3ef; }
 
-/* ── Main grid ── */
+/*  Main grid  */
 .db-main {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -160,7 +160,7 @@
   align-items: start;
 }
 
-/* ── Reports panel ── */
+/*  Reports panel  */
 .db-reports-panel {
   background: #fff;
   border: 1px solid #e8e5e0;
@@ -264,7 +264,7 @@
 .db-view-btn:hover { background: #f5f3ef; }
 .db-date-cell { color: #999; font-size: 12px; white-space: nowrap; }
 
-/* ── Inline report detail ── */
+/*  Inline report detail  */
 .db-report-detail {
   background: #f9f8f6;
   border-top: 1px solid #f0ede8;
@@ -326,7 +326,7 @@
 }
 .db-detail-close:hover { background: #f5f3ef; }
 
-/* ── Sidebar ── */
+/*  Sidebar  */
 .db-sidebar { display: flex; flex-direction: column; gap: 14px; }
 
 .db-sidebar-card {

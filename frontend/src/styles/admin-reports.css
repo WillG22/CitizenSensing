@@ -7,7 +7,7 @@
   color: #1a1a1a;
 }
 
-/* ── Layout ── */
+/*  Layout  */
 .ar-body {
   display: grid;
   grid-template-columns: 560px 1fr;
@@ -15,7 +15,7 @@
   min-height: calc(100vh - 57px);
 }
 
-/* ── Left panel ── */
+/*  Left panel  */
 .ar-left {
   border-right: 1px solid #e8e5e0;
   background: #fff;
@@ -24,7 +24,7 @@
   overflow: hidden;
 }
 
-/* ── Page header ── */
+/*  Page header  */
 .ar-page-header {
   display: flex;
   justify-content: space-between;
@@ -61,7 +61,7 @@
 }
 .ar-export-btn:hover { background: #f5f3ef; }
 
-/* ── Stat pills ── */
+/*  Stat pills  */
 .ar-stats {
   display: flex;
   gap: 10px;
@@ -102,7 +102,7 @@
   line-height: 1.3;
 }
 
-/* ── Filters ── */
+/*  Filters  */
 .ar-filters {
   padding: 14px 24px;
   display: flex;
@@ -197,7 +197,7 @@
 .ar-bulk-btn.danger:hover { background: #fcebeb; }
 .ar-bulk-btn:disabled { opacity: 0.4; cursor: default; }
 
-/* ── Table ── */
+/*  Table  */
 .ar-table-wrap {
   flex: 1;
   overflow-y: auto;
@@ -288,7 +288,7 @@
   color: #555;
 }
 
-/* ── Pagination ── */
+/*  Pagination  */
 .ar-pagination {
   display: flex;
   align-items: center;
@@ -329,7 +329,7 @@
 .ar-page-btn:disabled { opacity: 0.35; cursor: default; }
 .ar-page-ellipsis { font-size: 13px; color: #aaa; padding: 0 4px; }
 
-/* ── Right panel — report detail ── */
+/*  Right panel — report detail  */
 .ar-right {
   background: #f9f8f6;
   display: flex;

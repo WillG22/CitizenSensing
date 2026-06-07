@@ -1,12 +1,13 @@
 import { useState } from "react";
 import axios from "axios";
-
+import { useNavigate } from "react-router-dom";
 
 function Signup() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [postcode, setPostcode] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate(); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -16,7 +17,7 @@ function Signup() {
         "http://localhost:5001/api/auth/signup",
         {name, email, postcode, password }
       );
-
+ navigate("/home");
       alert("Signup successful!");
 
     } catch (err) {

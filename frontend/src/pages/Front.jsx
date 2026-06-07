@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import axios from "axios";
 import L from "leaflet";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 import FrontHeader from "../components/FrontHeader";
 import Map from "../components/Map";
 
@@ -92,7 +92,7 @@ function statusLabel(s) {
 }
 
 export default function Home() {
-  const navigate    = useNavigate();
+  // const navigate    = useNavigate();
   const currentUser = JSON.parse(localStorage.getItem("user") || "null");
   const token       = localStorage.getItem("token");
 
@@ -117,6 +117,7 @@ export default function Home() {
         init[r.id] = {
           confirms:  r.confirms  || 0,
           upvotes:   r.upvotes   || 0,
+            rejections: r.rejections || 0,
           confirmed: false,
           upvoted:   false,
         };
@@ -125,7 +126,7 @@ export default function Home() {
     }).catch(console.error);
   }, []);
 
-  // ── Geolocation for Near me tab ──────────────────────────────────────────
+  //  Geolocation for Near me tab 
   const requestLocation = useCallback(() => {
     return new Promise((resolve, reject) => {
       if (!navigator.geolocation) { reject("Geolocation not supported"); return; }
@@ -148,7 +149,7 @@ export default function Home() {
     }
   };
 
-  // ── Search ───────────────────────────────────────────────────────────────
+  // Search 
   const handleSearch = async () => {
     if (!search) return;
     try {
@@ -162,7 +163,7 @@ export default function Home() {
     } catch (err) { console.error(err); }
   };
 
-  // ── Filters ──────────────────────────────────────────────────────────────
+  // Filters
   const toggleCategory = (name) =>
     setActiveCategories((prev) =>
       prev.includes(name) ? prev.filter((c) => c !== name) : [...prev, name]);
@@ -202,7 +203,7 @@ export default function Home() {
     .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
     .slice(0, 6);
 
-  // ── Interactions ─────────────────────────────────────────────────────────
+  //  Interactions
   const handleConfirm = async (e, id) => {
     e.stopPropagation();
     try {
@@ -212,10 +213,19 @@ export default function Home() {
         { headers: { Authorization: `Bearer ${token}` } }
       );
       const { confirmed } = res.data;
-      setInteractions((prev) => {
-        const cur = prev[id] || { confirms: 0, upvotes: 0, confirmed: false, upvoted: false };
-        return { ...prev, [id]: { ...cur, confirmed, confirms: cur.confirms + (confirmed ? 1 : -1) } };
-      });
+   setInteractions((prev) => {
+  const cur = prev[id];
+  return {
+    ...prev,
+    [id]: {
+      ...cur,
+      confirmed,
+      rejected: false, // 👈 reset
+      confirms: cur.confirms + (confirmed ? 1 : -1),
+      rejections: cur.rejected ? cur.rejections - 1 : cur.rejections,
+    },
+  };
+});
     } catch (err) {
       if (err.response?.status === 401) alert("Please log in to confirm reports.");
       else console.error(err);
@@ -240,7 +250,35 @@ export default function Home() {
       else console.error(err);
     }
   };
+const handleReject = async (e, id) => {
+  e.stopPropagation();
+  try {
+    const res = await axios.post(
+      `${API}/api/reports/${id}/reject`,
+      {},
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
 
+    const { rejected } = res.data;
+
+  setInteractions((prev) => {
+  const cur = prev[id];
+  return {
+    ...prev,
+    [id]: {
+      ...cur,
+      rejected,
+      confirmed: false, // 👈 reset
+      rejections: cur.rejections + (rejected ? 1 : -1),
+      confirms: cur.confirmed ? cur.confirms - 1 : cur.confirms,
+    },
+  };
+});
+
+  } catch (err) {
+    console.error(err);
+  }
+};
   const catCount     = (name) => reports.filter((r) => r.category === name).length;
   const handleLocate = useCallback((coords) => setUserPosition(coords), []);
 
@@ -264,7 +302,7 @@ export default function Home() {
 
       <div className="home-layout">
 
-        {/* ── Sidebar ── */}
+        {/*  Sidebar  */}
         <div className="home-sidebar">
           <div className="home-sidebar-section">
             <div className="home-sidebar-label">Category</div>
@@ -314,7 +352,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* ── Right column ── */}
+        {/*  Right column  */}
         <div className="home-right">
 
           <div className="home-map-wrap">
@@ -412,13 +450,14 @@ export default function Home() {
                       Me too
                     </button>
 
-                    <button className="home-panel-action-btn" onClick={() => navigate(`/report/${pr.id}`)}>
-                      <svg viewBox="0 0 20 20" fill="none">
-                        <rect x="4" y="3" width="12" height="14" rx="2" stroke="currentColor" strokeWidth="1.8"/>
-                        <path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                      </svg>
-                      False report
-                    </button>
+                          <button
+  className={`home-panel-action-btn ${ia.rejected ? "rejected" : ""}`}
+  onClick={(e) => handleReject(e, pr.id)}
+>
+  ❌
+  <span className="home-panel-action-count">{ia.rejections}</span>
+  Reject
+</button>
                   </div>
                 </div>
               );
@@ -427,7 +466,7 @@ export default function Home() {
             
           </div>
 
-          {/* ── Recent reports ── */}
+          {/*  Recent reports  */}
           <div className="home-recent">
             <div className="home-recent-header">
               <span className="home-recent-title">Recent reports near you</span>
@@ -510,6 +549,13 @@ export default function Home() {
                             title="I've seen this too"
                           >
                             ↑ {ia.upvotes}
+                          </button>
+                               <button
+                            className={`home-card-action-btn ${ia.rejected ? "rejected" : ""}`}
+                            onClick={(e) => handleReject(e, r.id)}
+                            title="This is false"
+                          >
+                            x {ia.rejections}
                           </button>
                         </div>
                       </div>

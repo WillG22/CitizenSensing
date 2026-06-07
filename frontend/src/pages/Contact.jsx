@@ -2,12 +2,12 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 
 
-// ── Replace with your actual Header component ────────────────────────────────
+//  Replace with your actual Header component 
 import Header from "../components/Header";
 
 const API = "http://localhost:5001";
 
-// ── FAQ data — edit text to suit your platform ───────────────────────────────
+//  FAQ data — edit text to suit your platform ─
 const FAQS = [
   {
     q: "Why hasn't my report been reviewed yet?",
@@ -65,7 +65,7 @@ const CONTACT_OPTIONS = [
   {
     icon: "✉️",
     name: "Email",
-    // ── Replace with your actual support email ──
+    //  Replace with your actual support email 
     desc: "support@citizensense.co.uk",
     tag: "Replies within 24h",
     urgent: false,
@@ -125,7 +125,7 @@ export default function Contact() {
     setSubmitting(true);
     setError("");
     try {
-      // ── Replace this endpoint with your actual contact/enquiry endpoint ──
+      //  Replace this endpoint with your actual contact/enquiry endpoint 
       await axios.post(
         `${API}/api/contact`,
         { firstName, lastName, email, reason, message },
@@ -151,7 +151,7 @@ export default function Contact() {
     <div className="ct">
       <Header />
 
-      {/* ── Hero ── */}
+      {/*  Hero  */}
       <div className="ct-hero">
         <h1>Get in touch</h1>
         <p>Have a question, spotted a bug, or want to give feedback? We'd love to hear from you. Most queries are answered within 24 hours.</p>
@@ -168,7 +168,7 @@ export default function Contact() {
         </div>
       </div>
 
-      {/* ── Trust badges ── */}
+      {/*  Trust badges  */}
       <div className="ct-trust">
         {[
           { icon: "🔒", title: "Your data is safe",               body: "We never sell your data. Location info is anonymised and stored securely in line with UK GDPR." },
@@ -183,7 +183,7 @@ export default function Contact() {
         ))}
       </div>
 
-      {/* ── Main two-col ── */}
+      {/*  Main two-col  */}
       <div className="ct-main">
 
         {/* Form card */}
@@ -306,7 +306,7 @@ export default function Contact() {
         </div>
       </div>
 
-      {/* ── FAQ ── */}
+      {/*  FAQ  */}
       <div className="ct-faq">
         <div className="ct-faq-label">Frequently asked questions</div>
         <div className="ct-faq-grid">

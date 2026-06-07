@@ -2,12 +2,12 @@ import { useEffect, useState, useMemo, useCallback } from "react";
 import axios from "axios";
 
 
-// ── Replace with your actual admin Header component ──────────────────────────
+//  Replace with your actual admin Header component 
 import AdminHeader from "../components/AdminHeader";
 
 const API = "http://localhost:5001";
 
-// ── Colour maps ──────────────────────────────────────────────────────────────
+//  Colour maps 
 const CAT_COLOURS = {
   "Traffic & Transport":       "#378add",
   "Roads & Transport":         "#378add",
@@ -46,7 +46,7 @@ function areaFromAddress(address) {
   return parts[0] || "—";
 }
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+//  Helpers 
 function formatK(n) {
   if (n >= 1000) return (n / 1000).toFixed(1).replace(".0", "") + "k";
   return String(n);
@@ -76,7 +76,7 @@ function exportCSV(rows, filename) {
   URL.revokeObjectURL(url);
 }
 
-// ── Donut chart (pure SVG) ───────────────────────────────────────────────────
+//  Donut chart (pure SVG) ─
 function DonutChart({ segments, total, size = 140, stroke = 28 }) {
   const r       = (size - stroke) / 2;
   const cx      = size / 2;
@@ -91,7 +91,7 @@ function DonutChart({ segments, total, size = 140, stroke = 28 }) {
         const dash   = (seg.value / total) * circum;
         const gap    = circum - dash;
         const rotate = (offset / total) * 360 - 90;
-        offset      += seg.value;
+        // offset      += seg.value;
         return (
           <circle
             key={i}
@@ -111,7 +111,7 @@ function DonutChart({ segments, total, size = 140, stroke = 28 }) {
   );
 }
 
-// ── Component ─────────────────────────────────────────────────────────────────
+//  Component ─
 export default function AdminDashboard() {
   const token = localStorage.getItem("token");
 
@@ -124,7 +124,7 @@ export default function AdminDashboard() {
     setLoading(true);
     try {
       const [rRes, uRes] = await Promise.all([
-        // ── Replace these endpoints with your actual ones ──
+        //  Replace these endpoints with your actual ones 
         axios.get(`${API}/api/reports`, { headers: { Authorization: `Bearer ${token}` } }),
         axios.get(`${API}/api/users`,   { headers: { Authorization: `Bearer ${token}` } }),
       ]);
@@ -139,7 +139,7 @@ export default function AdminDashboard() {
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
-  // ── Period filter ────────────────────────────────────────────────────────
+  //  Period filter 
   const periodStart = useMemo(() => {
     if (period === 0) return new Date(0);
     const d = new Date();
@@ -163,7 +163,7 @@ export default function AdminDashboard() {
   const periodReports = useMemo(() => reports.filter(inPeriod),  [reports, inPeriod]);
   const prevReports   = useMemo(() => reports.filter(inPrev),    [reports, inPrev]);
 
-  // ── Stats ────────────────────────────────────────────────────────────────
+  //  Stats 
   const stats = useMemo(() => {
     const resolved  = periodReports.filter((r) => r.status === "resolved");
     const prevRes   = prevReports.filter((r)   => r.status === "resolved");
@@ -205,7 +205,7 @@ export default function AdminDashboard() {
     };
   }, [periodReports, prevReports, users, periodStart, prevStart, period]);
 
-  // ── Bar chart data (daily submissions & resolutions) ─────────────────────
+  //  Bar chart data (daily submissions & resolutions) ─
   const barChartData = useMemo(() => {
     const days = Math.min(period === 0 ? 90 : period, 60);
     const buckets = {};
@@ -231,7 +231,7 @@ export default function AdminDashboard() {
 
   const maxBarVal = useMemo(() => Math.max(...barChartData.map((d) => d.submitted), 1), [barChartData]);
 
-  // ── Donut data ───────────────────────────────────────────────────────────
+  //  Donut data ─
   const donutData = useMemo(() => {
     const counts = { resolved: 0, in_progress: 0, under_review: 0, pending: 0 };
     periodReports.forEach((r) => {
@@ -248,7 +248,7 @@ export default function AdminDashboard() {
     ].filter((s) => s.value > 0);
   }, [periodReports]);
 
-  // ── Category breakdown ───────────────────────────────────────────────────
+  //  Category breakdown ─
   const catData = useMemo(() => {
     const counts = {};
     periodReports.forEach((r) => { if (r.category) counts[r.category] = (counts[r.category] || 0) + 1; });
@@ -261,39 +261,68 @@ export default function AdminDashboard() {
 
   const maxCat = useMemo(() => Math.max(...catData.map((c) => c.count), 1), [catData]);
 
-  // ── Resolution time by category (mock days — replace with real data) ─────
-  const resTimeData = useMemo(() => {
-    const catRes = {};
-    reports.filter((r) => r.status === "resolved" && r.resolved_at).forEach((r) => {
-      const days = (new Date(r.resolved_at) - new Date(r.created_at || r.date)) / 86400000;
+  // //  Resolution time by category (mock days — replace with real data) ─
+  // const resTimeData = useMemo(() => {
+  //   const catRes = {};
+  //   reports.filter((r) => r.status === "resolved" && r.resolved_at).forEach((r) => {
+  //     const days = (new Date(r.resolved_at) - new Date(r.created_at || r.date)) / 86400000;
+  //     if (!catRes[r.category]) catRes[r.category] = [];
+  //     catRes[r.category].push(days);
+  //   });
+  //   const result = Object.entries(catRes)
+  //     .map(([cat, times]) => ({
+  //       cat,
+  //       avg: Math.round(times.reduce((a, b) => a + b, 0) / times.length),
+  //       color: CAT_COLOURS[cat] || "#b4b2a9",
+  //     }))
+  //     .sort((a, b) => a.avg - b.avg)
+  //     .slice(0, 6);
+  //   // If no resolved_at data yet, show placeholder derived from category
+  //   if (result.length === 0) {
+  //     return [
+  //       { cat: "Safety",         avg: 2,  color: CAT_COLOURS["Safety & Security"] },
+  //       { cat: "Roads",          avg: 5,  color: CAT_COLOURS["Traffic & Transport"] },
+  //       { cat: "Infrastructure", avg: 6,  color: CAT_COLOURS["Infrastructure Issues"] },
+  //       { cat: "Waste",          avg: 7,  color: CAT_COLOURS["Waste & Cleanliness"] },
+  //       { cat: "Environment",    avg: 9,  color: CAT_COLOURS["Environment"] },
+  //       { cat: "Public Health",  avg: 10, color: CAT_COLOURS["Public Health"] },
+  //     ];
+  //   }
+  //   return result;
+  // }, [reports]);
+
+  // Resolution time by category — uses resolved_at, falls back to updated_at
+const resTimeData = useMemo(() => {
+  const catRes = {};
+
+  reports
+    .filter((r) => r.status === "resolved")
+    .forEach((r) => {
+      const resolvedAt  = r.resolved_at || r.updated_at;
+      const submittedAt = r.created_at  || r.date;
+      if (!resolvedAt || !submittedAt) return;
+
+      const days = (parseDate(resolvedAt) - parseDate(submittedAt)) / 86400000;
+      if (days < 0 || days > 365) return;
+
       if (!catRes[r.category]) catRes[r.category] = [];
       catRes[r.category].push(days);
     });
-    const result = Object.entries(catRes)
-      .map(([cat, times]) => ({
-        cat,
-        avg: Math.round(times.reduce((a, b) => a + b, 0) / times.length),
-        color: CAT_COLOURS[cat] || "#b4b2a9",
-      }))
-      .sort((a, b) => a.avg - b.avg)
-      .slice(0, 6);
-    // If no resolved_at data yet, show placeholder derived from category
-    if (result.length === 0) {
-      return [
-        { cat: "Safety",         avg: 2,  color: CAT_COLOURS["Safety & Security"] },
-        { cat: "Roads",          avg: 5,  color: CAT_COLOURS["Traffic & Transport"] },
-        { cat: "Infrastructure", avg: 6,  color: CAT_COLOURS["Infrastructure Issues"] },
-        { cat: "Waste",          avg: 7,  color: CAT_COLOURS["Waste & Cleanliness"] },
-        { cat: "Environment",    avg: 9,  color: CAT_COLOURS["Environment"] },
-        { cat: "Public Health",  avg: 10, color: CAT_COLOURS["Public Health"] },
-      ];
-    }
-    return result;
-  }, [reports]);
+
+  return Object.entries(catRes)
+    .map(([cat, times]) => ({
+      cat,
+      avg:   Math.max(Math.round(times.reduce((a, b) => a + b, 0) / times.length), 1),
+      count: times.length,
+      color: CAT_COLOURS[cat] || "#b4b2a9",
+    }))
+    .sort((a, b) => a.avg - b.avg)
+    .slice(0, 6);
+}, [reports]);
 
   const maxResTime = useMemo(() => Math.max(...resTimeData.map((r) => r.avg), 1), [resTimeData]);
 
-  // ── User growth (weekly for last 12 weeks) ───────────────────────────────
+  //  User growth (weekly for last 12 weeks) ─
   const userGrowthData = useMemo(() => {
     const weeks = 12;
     const buckets = Array.from({ length: weeks }, (_, i) => {
@@ -324,7 +353,7 @@ export default function AdminDashboard() {
     return users.filter((u) => parseDate(u.last_active || u.created_at) >= d).length;
   }, [users]);
 
-  // ── Top locations ────────────────────────────────────────────────────────
+  //  Top locations 
   const topLocations = useMemo(() => {
     const postcodes = {};
     periodReports.forEach((r) => {
@@ -349,7 +378,7 @@ export default function AdminDashboard() {
       });
   }, [periodReports]);
 
-  // ── Platform insights (auto-generated) ───────────────────────────────────
+  //  Platform insights (auto-generated) ─
   const insights = useMemo(() => {
     const list = [];
 
@@ -400,7 +429,7 @@ export default function AdminDashboard() {
     return list.slice(0, 4);
   }, [periodReports, prevReports, stats]);
 
-  // ── Export CSV ────────────────────────────────────────────────────────────
+  //  Export CSV 
   const handleExport = () => {
     exportCSV(
       [
@@ -411,7 +440,7 @@ export default function AdminDashboard() {
     );
   };
 
-  // ── Render ────────────────────────────────────────────────────────────────
+  //  Render 
   const Sk = ({ w, h }) => <div className="ad-skeleton" style={{ width: w, height: h, borderRadius: 4 }} />;
 
   return (
@@ -419,7 +448,7 @@ export default function AdminDashboard() {
       <AdminHeader />
       <div className="ad-inner">
 
-        {/* ── Page header ── */}
+        {/*  Page header  */}
         <div className="ad-page-header">
           <div>
             <h1>Analytics dashboard</h1>
@@ -440,7 +469,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        {/* ── Stat cards ── */}
+        {/*  Stat cards  */}
         <div className="ad-stats">
           {[
             {
@@ -490,7 +519,7 @@ export default function AdminDashboard() {
           ))}
         </div>
 
-        {/* ── Bar chart + Donut ── */}
+        {/*  Bar chart + Donut  */}
         <div className="ad-two-col">
           <div className="ad-card">
             <div className="ad-chart-title">Reports submitted over time</div>
@@ -551,7 +580,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        {/* ── Category + Resolution time + User growth ── */}
+        {/*  Category + Resolution time + User growth  */}
         <div className="ad-three-col">
           <div className="ad-card">
             <div className="ad-chart-title">Reports by category</div>
@@ -574,13 +603,20 @@ export default function AdminDashboard() {
             <div className="ad-chart-sub">Average days to resolve</div>
             {loading
               ? <Sk w="100%" h={160} />
-              : resTimeData.map((r) => (
-                <div key={r.cat} className="ad-res-row">
-                  <div className="ad-res-name">{r.cat}</div>
-                  <div className="ad-res-track"><div className="ad-res-fill" style={{ width: `${(r.avg / maxResTime) * 100}%`, background: r.color }} /></div>
-                  <div className="ad-res-days">{r.avg}d</div>
-                </div>
-              ))
+            : resTimeData.length === 0
+? <p style={{ fontSize: 13, color: "#bbb", padding: "8px 0" }}>
+    No resolved reports yet. Data will appear here once reports are marked as resolved.
+  </p>
+: resTimeData.map((r) => (
+  <div key={r.cat} className="ad-res-row">
+    <div className="ad-res-name">{r.cat}</div>
+    <div className="ad-res-track">
+      <div className="ad-res-fill" style={{ width: `${(r.avg / maxResTime) * 100}%`, background: r.color }} />
+    </div>
+    <div className="ad-res-days">{r.avg}d</div>
+    <div style={{ fontSize: 10, color: "#aaa", marginLeft: 4 }}>({r.count})</div>
+  </div>
+))
             }
           </div>
 
@@ -621,7 +657,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        {/* ── Top locations + Insights ── */}
+        {/*  Top locations + Insights  */}
         <div className="ad-two-col-bottom">
           <div className="ad-card">
             <div className="ad-locations-header">

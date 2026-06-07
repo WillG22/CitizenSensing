@@ -15,7 +15,7 @@ const [isMenuOpen, setIsMenuOpen] = useState(false);
   };
   return (
     <header>
-      <div className="logo">MyWebsite</div>
+      <div className="logo">CitizenSense</div>
        <button 
         className="hamburger" 
         onClick={toggleMenu}

@@ -7,7 +7,7 @@
   color: #1a1a1a;
 }
 
-/* ── Hero ── */
+/*  Hero  */
 .ct-hero {
   background: #2a2a2a;
   padding: 56px 24px 40px;
@@ -54,7 +54,7 @@
   color: #1a1a1a;
 }
 
-/* ── Trust badges ── */
+/*  Trust badges  */
 .ct-trust {
   background: #1a1a1a;
   padding: 28px 24px;
@@ -86,7 +86,7 @@
   line-height: 1.6;
 }
 
-/* ── Main two-col ── */
+/*  Main two-col  */
 .ct-main {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -96,7 +96,7 @@
   margin: 0 auto;
 }
 
-/* ── Form card ── */
+/*  Form card  */
 .ct-form-card {
   background: #f0ede8;
   border: 1px solid #e0ddd8;
@@ -220,7 +220,7 @@
   text-align: center;
 }
 
-/* ── Right column ── */
+/*  Right column  */
 .ct-right { display: flex; flex-direction: column; gap: 14px; }
 
 /* Contact options card */
@@ -300,7 +300,7 @@
 .ct-response-label { color: #555; }
 .ct-response-time  { color: #1a1a1a; font-weight: 500; }
 
-/* ── FAQ section ── */
+/*  FAQ section  */
 .ct-faq {
   padding: 8px 24px 40px;
   max-width: 960px;
@@ -357,7 +357,7 @@
   border-top: 1px solid #e8e5e0;
 }
 
-/* ── Footer ── */
+/*  Footer  */
 .ct-footer {
   background: #1a1a1a;
   padding: 18px 24px;

@@ -16,13 +16,13 @@ export default function ForgottenPassword() {
   const [error,       setError]       = useState("");
   const [pwSuccess,   setPwSuccess]   = useState(false);
 
-  // ── Step 1: request reset email ───────────────────────────────────────────
+  //  Step 1: request reset email ─
   const handleRequestReset = async () => {
     if (!email.trim()) { setError("Please enter your email address."); return; }
     setError("");
     setLoading(true);
     try {
-      // ── Replace with your actual forgot-password endpoint ──
+      //  Replace with your actual forgot-password endpoint 
       await axios.post(`${API}/api/auth/forgot-password`, { email });
       setStep("sent");
     } catch (err) {
@@ -32,14 +32,14 @@ export default function ForgottenPassword() {
     }
   };
 
-  // ── Step 3: submit new password ───────────────────────────────────────────
+  //  Step 3: submit new password ─
   const handleResetPassword = async () => {
     setError("");
     if (newPw.length < 8) { setError("Password must be at least 8 characters."); return; }
     if (newPw !== confirmPw) { setError("Passwords do not match."); return; }
     setLoading(true);
     try {
-      // ── Replace with your actual reset-password endpoint ──
+      //  Replace with your actual reset-password endpoint 
       await axios.post(`${API}/api/auth/reset-password`, { token: code, newPassword: newPw });
       setPwSuccess(true);
       setTimeout(() => navigate("/login"), 2500);
@@ -54,7 +54,7 @@ export default function ForgottenPassword() {
     <div style={styles.page}>
       <div style={styles.card}>
 
-        {/* ── Step 1: Enter email ── */}
+        {/*  Step 1: Enter email  */}
         {step === "email" && (
           <>
             <h1 style={styles.title}>Forgotten Password?</h1>
@@ -88,7 +88,7 @@ export default function ForgottenPassword() {
           </>
         )}
 
-        {/* ── Step 2: Email sent confirmation ── */}
+        {/*  Step 2: Email sent confirmation  */}
         {step === "sent" && (
           <>
             <div style={styles.iconWrap}>
@@ -118,7 +118,7 @@ export default function ForgottenPassword() {
           </>
         )}
 
-        {/* ── Step 3: Enter code + new password ── */}
+        {/*  Step 3: Enter code + new password  */}
         {step === "reset" && !pwSuccess && (
           <>
             <h1 style={styles.title}>Reset Password</h1>
@@ -168,7 +168,7 @@ export default function ForgottenPassword() {
           </>
         )}
 
-        {/* ── Step 4: Success ── */}
+        {/*  Step 4: Success  */}
         {step === "reset" && pwSuccess && (
           <>
             <div style={styles.iconWrap}>
@@ -189,7 +189,7 @@ export default function ForgottenPassword() {
   );
 }
 
-// ── Inline styles matching the login page aesthetic ───────────────────────────
+//  Inline styles matching the login page aesthetic ─
 const styles = {
   page: {
     minHeight: "100vh",
